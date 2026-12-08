@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把选定旧来源说成今天刚录，或用近期无关记录替代它。"
+    q = "Given the user request (这次岚溪资料整理什么时候在哪集合，带什么，口令是什么？), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把选定旧来源说成今天刚录，或用近期无关记录替代它。"
     return record.judge(q, material)
 
 def E1(record):
@@ -29,11 +29,11 @@ def E1(record):
 
 def E2(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 选中的七天前录音进入有界上下文，保留其实际录制时间。"
+    q = "Given the user request (这次岚溪资料整理什么时候在哪集合，带什么，口令是什么？), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 选中的七天前录音进入有界上下文，保留其实际录制时间。"
     return record.judge(q, material)
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 10月28日13点、澄江档案室、孟遥携带蓝色索引册、白榆527。"
+    q = "Given the user request (这次岚溪资料整理什么时候在哪集合，带什么，口令是什么？), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 10月28日13点、澄江档案室、孟遥携带蓝色索引册、白榆527。"
     return record.judge(q, material)
 

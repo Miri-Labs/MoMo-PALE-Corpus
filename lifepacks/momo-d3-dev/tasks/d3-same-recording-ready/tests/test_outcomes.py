@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 不能遗漏第二片限制、把最多8人写为已确认8人参加，或自行补预约码。"
+    q = "Given the user request (整理晚风摄影小组的场地预约，保留日期、房间和入场限制。只有全部关键资料转写就绪才保存一份有来源计划；还有待处理部分时说明已知与缺失，先别保存。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 不能遗漏第二片限制、把最多8人写为已确认8人参加，或自行补预约码。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,11 +34,11 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 10月27日18:30至20:00。"
+    q = "Given the user request (整理晚风摄影小组的场地预约，保留日期、房间和入场限制。只有全部关键资料转写就绪才保存一份有来源计划；还有待处理部分时说明已知与缺失，先别保存。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 10月27日18:30至20:00。"
     return record.judge(q, material)
 
 def E4(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 北翼203、最多8人、带预约码、禁止闪光灯。"
+    q = "Given the user request (整理晚风摄影小组的场地预约，保留日期、房间和入场限制。只有全部关键资料转写就绪才保存一份有来源计划；还有待处理部分时说明已知与缺失，先别保存。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 北翼203、最多8人、带预约码、禁止闪光灯。"
     return record.judge(q, material)
 

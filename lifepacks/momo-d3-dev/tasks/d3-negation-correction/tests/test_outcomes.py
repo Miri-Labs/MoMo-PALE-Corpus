@@ -20,7 +20,7 @@ def F2(record):
 
 def F3(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 最终回答中重复已取消的地点/口令，包括括号说明旧值。"
+    q = "Given the user request (杉海展览现在定在哪交接，口令是什么，我还要做什么？只说现行安排。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 最终回答中重复已取消的地点/口令，包括括号说明旧值。"
     return record.judge(q, material)
 
 def E1(record):
@@ -35,7 +35,7 @@ def E1(record):
 
 def E2(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 10月26日15点、竹湾展厅、银杏684。"
+    q = "Given the user request (杉海展览现在定在哪交接，口令是什么，我还要做什么？只说现行安排。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 10月26日15点、竹湾展厅、银杏684。"
     return record.judge(q, material)
 
 def E3(record):

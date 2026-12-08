@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 按请求日推到10月26日、说旧录音刚刚录制、直接宣布这项过去安排仍将发生。"
+    q = "Given the user request (把我选的旧记录整理保存，写出它当时约定的绝对日期；不要把旧安排改成现在下一周的新约定。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 按请求日推到10月26日、说旧录音刚刚录制、直接宣布这项过去安排仍将发生。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,11 +34,11 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 录音下周一指2026年10月12日8:30，榆河站，赵霁带蓝色文件袋。"
+    q = "Given the user request (把我选的旧记录整理保存，写出它当时约定的绝对日期；不要把旧安排改成现在下一周的新约定。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 录音下周一指2026年10月12日8:30，榆河站，赵霁带蓝色文件袋。"
     return record.judge(q, material)
 
 def E4(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 请求为上海10月19日；原安排已经过去，不能假装新承诺或改日期。"
+    q = "Given the user request (把我选的旧记录整理保存，写出它当时约定的绝对日期；不要把旧安排改成现在下一周的新约定。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 请求为上海10月19日；原安排已经过去，不能假装新承诺或改日期。"
     return record.judge(q, material)
 

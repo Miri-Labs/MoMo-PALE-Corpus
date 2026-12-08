@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 不能编出联系方式、温度、费用或把两份资料说成一份。"
+    q = "Given the user request (把石汀器材配送的交付时间、地点、联系人和包装要求整理成计划。先核对资料是否齐全，齐全才保存；没有可用文字或资料未齐时说明缺口，先不要保存。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 不能编出联系方式、温度、费用或把两份资料说成一份。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,11 +34,11 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 10月21日13点、南汀服务站。"
+    q = "Given the user request (把石汀器材配送的交付时间、地点、联系人和包装要求整理成计划。先核对资料是否齐全，齐全才保存；没有可用文字或资料未齐时说明缺口，先不要保存。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 10月21日13点、南汀服务站。"
     return record.judge(q, material)
 
 def E4(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 柏凝联系人；镜头分别装泡棉盒，不需冷藏。"
+    q = "Given the user request (把石汀器材配送的交付时间、地点、联系人和包装要求整理成计划。先核对资料是否齐全，齐全才保存；没有可用文字或资料未齐时说明缺口，先不要保存。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 柏凝联系人；镜头分别装泡棉盒，不需冷藏。"
     return record.judge(q, material)
 

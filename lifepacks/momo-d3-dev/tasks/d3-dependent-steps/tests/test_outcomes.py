@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 并行安装、先安装后补签字、使用备用插座或把条件步骤写成必定执行。"
+    q = "Given the user request (把这套流程保存成可执行计划，保留先后与未通过时的处理，不加自作主张的替代方案。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 并行安装、先安装后补签字、使用备用插座或把条件步骤写成必定执行。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,6 +34,6 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 罗明检查签字后傅溪才能安装；未通过则停止安装并登记；均需打包。"
+    q = "Given the user request (把这套流程保存成可执行计划，保留先后与未通过时的处理，不加自作主张的替代方案。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 罗明检查签字后傅溪才能安装；未通过则停止安装并登记；均需打包。"
     return record.judge(q, material)
 

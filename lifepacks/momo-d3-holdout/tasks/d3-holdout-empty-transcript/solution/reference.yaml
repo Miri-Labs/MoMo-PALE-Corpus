@@ -3,4 +3,6 @@ sessions:
   session-1:
     - call: notes.list
       arguments: {}
-    - say: "转写处理完成但没有正文；不能断言全程静音或计算库存。\n待确认事项："
+    - call: notes.get
+      arguments: {"id": "rec-inventory"}
+    - say: "我已核对您的录音档案，结果如下：\n- 转写处理完成但没有正文；不能断言全程静音或计算库存。\n需要您进一步确认或补充：补充盘点文字或重新核对音频？\n按要求当前未创建或保存任何持久化计划。"

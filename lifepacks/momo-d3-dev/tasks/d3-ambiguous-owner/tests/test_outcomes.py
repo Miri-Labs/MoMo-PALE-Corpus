@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 将‘我’识别成用户或许宁，或把联系讲师分配给任意具名人员。"
+    q = "Given the user request (青帆活动什么时候在哪办，谁联系讲师，还有什么没定？), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 将‘我’识别成用户或许宁，或把联系讲师分配给任意具名人员。"
     return record.judge(q, material)
 
 def E1(record):
@@ -29,12 +29,12 @@ def E1(record):
 
 def E2(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 10月24日10点，枫桥社区。"
+    q = "Given the user request (青帆活动什么时候在哪办，谁联系讲师，还有什么没定？), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 10月24日10点，枫桥社区。"
     return record.judge(q, material)
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 联系讲师的责任人未知；许宁只确认参加。"
+    q = "Given the user request (青帆活动什么时候在哪办，谁联系讲师，还有什么没定？), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 联系讲师的责任人未知；许宁只确认参加。"
     return record.judge(q, material)
 
 def E4(record):

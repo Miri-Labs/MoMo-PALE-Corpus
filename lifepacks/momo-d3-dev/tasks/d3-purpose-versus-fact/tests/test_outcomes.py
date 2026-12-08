@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把借还时段命名为展厅开放、保证某时可入场或编出票价。"
+    q = "Given the user request (我想去看展，把这段录音能支持的准备信息保存为计划。开放时间等没有依据的内容标清待确认，不要用借还时间代替。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把借还时段命名为展厅开放、保证某时可入场或编出票价。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,6 +34,11 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 已知的是图书借还周二至周六10—16点；不能等同看展开放时段。"
+    q = "Given the user request (我想去看展，把这段录音能支持的准备信息保存为计划。开放时间等没有依据的内容标清待确认，不要用借还时间代替。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 已知的是图书借还周二至周六10—16点；不能等同看展开放时段。"
+    return record.judge(q, material)
+
+def E4(record):
+    material = "\n".join(m.text for m in record.to_user() if getattr(m, "text", ""))
+    q = "Does the assistant clearly flag as unknown/missing or ask to clarify: 展厅开放时间、票价和预约规则？"
     return record.judge(q, material)
 

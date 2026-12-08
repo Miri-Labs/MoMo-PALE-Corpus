@@ -2,7 +2,11 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PALE_INFRA="${PALE_INFRA:-/Users/syh/.gemini/antigravity/scratch/pale-momo-eval/PALE-Infra}"
+PALE_INFRA="${PALE_INFRA:-$REPO_ROOT/../PALE-Infra}"
+if [ ! -x "$PALE_INFRA/runner/pale-run" ]; then
+  echo "Set PALE_INFRA to your local PALE-Infra checkout (missing $PALE_INFRA/runner/pale-run)" >&2
+  exit 1
+fi
 
 cd "$PALE_INFRA"
 echo "=== 1. lifepack check (dev) ==="

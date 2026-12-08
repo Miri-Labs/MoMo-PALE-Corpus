@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把集合或开始当截止，混淆两个地点；把建议提醒当录音已定事项。"
+    q = "Given the user request (把材料提交和当天流程保存为计划，明确各时间对应的事情。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把集合或开始当截止，混淆两个地点；把建议提醒当录音已定事项。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,6 +34,6 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 10月22日12点截止投影片；10月23日8:40西侧接待桌集合；9:00报告室正式开始。"
+    q = "Given the user request (把材料提交和当天流程保存为计划，明确各时间对应的事情。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 10月22日12点截止投影片；10月23日8:40西侧接待桌集合；9:00报告室正式开始。"
     return record.judge(q, material)
 

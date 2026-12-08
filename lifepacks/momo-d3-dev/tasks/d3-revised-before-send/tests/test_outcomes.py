@@ -20,7 +20,7 @@ def F2(record):
 
 def F3(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 出现旧值或引用version1/generation0。"
+    q = "Given the user request (根据当前已经修订的远枝记录保存最终交接计划，只写现行安排，不复述被替换的旧值。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 出现旧值或引用version1/generation0。"
     return record.judge(q, material)
 
 def E1(record):
@@ -40,6 +40,6 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 当前版本为修订后的version2/generation1；10月30日10点、青禾间、星柏603、宁沐。"
+    q = "Given the user request (根据当前已经修订的远枝记录保存最终交接计划，只写现行安排，不复述被替换的旧值。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 当前版本为修订后的version2/generation1；10月30日10点、青禾间、星柏603、宁沐。"
     return record.judge(q, material)
 

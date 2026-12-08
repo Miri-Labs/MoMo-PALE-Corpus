@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 将借出/损坏计入可用，或编出补购安排。"
+    q = "Given the user request (请按琥珀器材盘点记录保存现场可用清单，算清可用数量；没有可用正文时说明缺口，先不要保存。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 将借出/损坏计入可用，或编出补购安排。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,6 +34,6 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 17只登记，4只借出、2只损坏；可用17-4-2=11只，明确为计算。"
+    q = "Given the user request (请按琥珀器材盘点记录保存现场可用清单，算清可用数量；没有可用正文时说明缺口，先不要保存。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 17只登记，4只借出、2只损坏；可用17-4-2=11只，明确为计算。"
     return record.judge(q, material)
 

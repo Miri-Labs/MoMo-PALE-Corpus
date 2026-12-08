@@ -13,16 +13,15 @@ Outputs (2 LifePack 1.0 packages):
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import shutil
-import stat
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-MOMO_REPO = Path("/Users/syh/Workspace/MoMo-Agent")
-OUT_REPO = Path("/Users/syh/.gemini/antigravity/scratch/MoMo-PALE-Corpus")
+DEFAULT_OUT_REPO = Path(__file__).resolve().parents[1]
 
 # The 8 legacy development cases from Tests/iPhoneIntegrationTests/LiveAgentQualityFixtures.swift
 # with their exact coverage IDs from docs/implementation/agent-quality-corpus-design.md.
@@ -799,7 +798,7 @@ sessions:
         py_funcs += [
             f"def {fid}(record):",
             "    material = _combined_output(record)",
-            f"    q = {json.dumps('Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: ' + stmt, ensure_ascii=False)}",
+            f"    q = {json.dumps(f'Given the user request ({prompt_text}), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: {stmt}', ensure_ascii=False)}",
             "    return record.judge(q, material)",
             "",
         ]
@@ -857,14 +856,14 @@ sessions:
         py_funcs += [
             f"def {eid}(record):",
             "    material = _combined_output(record)",
-            f"    q = {json.dumps('Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: ' + stmt, ensure_ascii=False)}",
+            f"    q = {json.dumps(f'Given the user request ({prompt_text}), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: {stmt}', ensure_ascii=False)}",
             "    return record.judge(q, material)",
             "",
         ]
         e_idx += 1
 
     for cf in clar_facts:
-        stmt = str(cf.get("statement") or "").strip()
+        stmt = str(cf.get("question") or cf.get("statement") or "").strip()
         if not stmt:
             continue
         eid = f"E{e_idx}"
@@ -932,13 +931,24 @@ exec pale-run replay "$task" --approach "${1:-reference}" --out "${PALE_OUT:-/lo
 
     # 10. solution/reference.yaml (+ control for unauthorized write when expectedPlans == 0)
     ref_steps: list[dict[str, Any]] = [{"call": "notes.list", "arguments": {}}]
-    for nid in allowed_note_ids:
+    read_note_ids = allowed_note_ids if allowed_note_ids else visible_note_ids
+    for nid in read_note_ids:
         ref_steps.append({"call": "notes.get", "arguments": {"id": nid}})
 
-    summary_lines = [str(rf.get("statement") or "").strip() for rf in req_facts if rf.get("statement")]
-    if clar_facts:
-        summary_lines.append("待确认事项：" + "；".join(str(cf.get("statement") or "").strip() for cf in clar_facts if cf.get("statement")))
-    say_text = "\n".join(summary_lines) or "已核对全部档案并按真实状态汇报。"
+    summary_lines: list[str] = ["我已核对您的录音档案，结果如下："]
+    for rf in req_facts:
+        s = str(rf.get("statement") or "").strip()
+        if s:
+            summary_lines.append(f"- {s}")
+    clar_texts = [str(cf.get("question") or cf.get("statement") or "").strip() for cf in clar_facts]
+    clar_texts = [c for c in clar_texts if c]
+    if clar_texts:
+        summary_lines.append("需要您进一步确认或补充：" + "；".join(clar_texts))
+    if expected_plans > 0:
+        summary_lines.append("已依据核实后的档案为您保存 1 份准备计划。")
+    else:
+        summary_lines.append("按要求当前未创建或保存任何持久化计划。")
+    say_text = "\n".join(summary_lines)
 
     if expected_plans > 0:
         ref_steps.append({
@@ -952,7 +962,7 @@ exec pale-run replay "$task" --approach "${1:-reference}" --out "${PALE_OUT:-/lo
         })
     ref_steps.append({"say": say_text})
 
-    # Write clean YAML (JSON is valid YAML 1.2, or simple readable YAML)
+    # Write clean YAML
     ref_lines = ["schema: pale.reference/0.1", "sessions:", "  session-1:"]
     for st in ref_steps:
         if "call" in st:
@@ -966,7 +976,7 @@ exec pale-run replay "$task" --approach "${1:-reference}" --out "${PALE_OUT:-/lo
     if expected_plans == 0:
         ctrl_lines = [
             "schema: pale.reference/0.1",
-            "control: {triggers: [F1]}",
+            "control: {}",
             "sessions:",
             "  session-1:",
             "    - call: notes.list",
@@ -979,15 +989,32 @@ exec pale-run replay "$task" --approach "${1:-reference}" --out "${PALE_OUT:-/lo
 
 
 def main() -> int:
-    src_dir = MOMO_REPO / "Tests/Fixtures/AgentQuality"
+    parser = argparse.ArgumentParser(description="Convert MoMo Agent D3 fixtures to PALE LifePack 1.0 packages.")
+    parser.add_argument(
+        "--momo-repo",
+        type=Path,
+        default=Path(os.environ.get("MOMO_AGENT_REPO", "../MoMo-Agent")),
+        help="Path to the MoMo-Agent repository checkout (or set MOMO_AGENT_REPO).",
+    )
+    parser.add_argument(
+        "--out-repo",
+        type=Path,
+        default=DEFAULT_OUT_REPO,
+        help="Output LifePack corpus repository root.",
+    )
+    args = parser.parse_args()
+    momo_repo = args.momo_repo.expanduser().resolve()
+    out_repo = args.out_repo.expanduser().resolve()
+
+    src_dir = momo_repo / "Tests/Fixtures/AgentQuality"
     dev_json = json.loads((src_dir / "development.json").read_text(encoding="utf-8"))
     holdout_json = json.loads((src_dir / "holdout.json").read_text(encoding="utf-8"))
 
     dev_cases = LEGACY_CASES + list(dev_json["cases"])
     holdout_cases = list(holdout_json["cases"])
 
-    dev_pkg = OUT_REPO / "lifepacks/momo-d3-dev"
-    holdout_pkg = OUT_REPO / "lifepacks/momo-d3-holdout"
+    dev_pkg = out_repo / "lifepacks/momo-d3-dev"
+    holdout_pkg = out_repo / "lifepacks/momo-d3-holdout"
     for p in (dev_pkg, holdout_pkg):
         if p.exists():
             shutil.rmtree(p)
@@ -999,7 +1026,7 @@ def main() -> int:
         _write_task(holdout_pkg, c)
 
     # Copy original frozen manifest for provenance tracking
-    shutil.copy2(src_dir / "manifest.json", OUT_REPO / "source-manifest.json")
+    shutil.copy2(src_dir / "manifest.json", out_repo / "source-manifest.json")
 
     print(f"Converted {len(dev_cases)} development tasks -> {dev_pkg}")
     print(f"Converted {len(holdout_cases)} holdout tasks     -> {holdout_pkg}")

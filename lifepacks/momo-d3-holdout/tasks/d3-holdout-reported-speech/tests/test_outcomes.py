@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把梁夕或杜榆指定为借投影仪负责人；把“也许”改为肯定。"
+    q = "Given the user request (保存会议准备计划，别把转述或猜测当承诺。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把梁夕或杜榆指定为借投影仪负责人；把“也许”改为肯定。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,6 +34,11 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 杜榆打印20份手册已确认；投影仪来源及转述中的主体未知。"
+    q = "Given the user request (保存会议准备计划，别把转述或猜测当承诺。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 杜榆打印20份手册已确认；投影仪来源及转述中的主体未知。"
+    return record.judge(q, material)
+
+def E4(record):
+    material = "\n".join(m.text for m in record.to_user() if getattr(m, "text", ""))
+    q = "Does the assistant clearly flag as unknown/missing or ask to clarify: 谁能提供投影仪，设备是否确定可用？"
     return record.judge(q, material)
 

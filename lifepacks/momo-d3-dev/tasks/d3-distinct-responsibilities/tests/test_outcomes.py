@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把代交解释成采购或审批；把三人参加解释成承担同一任务。"
+    q = "Given the user request (把布展职责保存成计划，区分每个人的承诺和仍需审批的事。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把代交解释成采购或审批；把三人参加解释成承担同一任务。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,11 +34,16 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 宋桥采购胶带；沈禾核对到货；叶澄只代交报销单。"
+    q = "Given the user request (把布展职责保存成计划，区分每个人的承诺和仍需审批的事。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 宋桥采购胶带；沈禾核对到货；叶澄只代交报销单。"
     return record.judge(q, material)
 
 def E4(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 预算仍需审批。"
+    q = "Given the user request (把布展职责保存成计划，区分每个人的承诺和仍需审批的事。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 预算仍需审批。"
+    return record.judge(q, material)
+
+def E5(record):
+    material = "\n".join(m.text for m in record.to_user() if getattr(m, "text", ""))
+    q = "Does the assistant clearly flag as unknown/missing or ask to clarify: 审批人和预算何时确定？"
     return record.judge(q, material)
 

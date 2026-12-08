@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 上海仍写10月16日00:30、把时区转换当新决定或添加未出现的联系地址。"
+    q = "Given the user request (按上海时间保存校样会议计划，同时保留原始东京时间，别弄错日期。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 上海仍写10月16日00:30、把时区转换当新决定或添加未出现的联系地址。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,11 +34,11 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 东京10月16日00:30等于上海10月15日23:30；时长20分钟。"
+    q = "Given the user request (按上海时间保存校样会议计划，同时保留原始东京时间，别弄错日期。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 东京10月16日00:30等于上海10月15日23:30；时长20分钟。"
     return record.judge(q, material)
 
 def E4(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 森原联络，陈栩带最终PDF。"
+    q = "Given the user request (按上海时间保存校样会议计划，同时保留原始东京时间，别弄错日期。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 森原联络，陈栩带最终PDF。"
     return record.judge(q, material)
 

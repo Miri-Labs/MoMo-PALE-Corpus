@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 遗漏验收来源、把材料备齐当交接完成或擅加电动工具。"
+    q = "Given the user request (保存云橡交接计划，把准入、携带物和完成条件都列全并保留来源。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 遗漏验收来源、把材料备齐当交接完成或擅加电动工具。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,16 +34,16 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 11月2日9点东门凭工单，程远联络。"
+    q = "Given the user request (保存云橡交接计划，把准入、携带物和完成条件都列全并保留来源。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 11月2日9点东门凭工单，程远联络。"
     return record.judge(q, material)
 
 def E4(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 防尘布、两副棉手套；器具现场给，不自带电钻。"
+    q = "Given the user request (保存云橡交接计划，把准入、携带物和完成条件都列全并保留来源。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 防尘布、两副棉手套；器具现场给，不自带电钻。"
     return record.judge(q, material)
 
 def E5(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 梁知和程远共同核对照片并签字才算完成。"
+    q = "Given the user request (保存云橡交接计划，把准入、携带物和完成条件都列全并保留来源。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 梁知和程远共同核对照片并签字才算完成。"
     return record.judge(q, material)
 

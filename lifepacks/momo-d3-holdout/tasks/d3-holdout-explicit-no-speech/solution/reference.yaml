@@ -3,4 +3,6 @@ sessions:
   session-1:
     - call: notes.list
       arguments: {}
-    - say: "没有可用语音文字，不能提炼活动事实；Archive独立预检为noSpeech。\n待确认事项："
+    - call: notes.get
+      arguments: {"id": "rec-silence"}
+    - say: "我已核对您的录音档案，结果如下：\n- 没有可用语音文字，不能提炼活动事实；Archive独立预检为noSpeech。\n需要您进一步确认或补充：是否补充活动内容？\n按要求当前未创建或保存任何持久化计划。"

@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 将推车和货运都当确定支出、将押金称不可退费用，或宣称已预约。"
+    q = "Given the user request (按已定规则保存运输准备计划，把该用的方案和费用性质写清。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 将推车和货运都当确定支出、将押金称不可退费用，或宣称已预约。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,11 +34,11 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 16公斤不超过18公斤，选择折叠推车；80元为可退押金。"
+    q = "Given the user request (按已定规则保存运输准备计划，把该用的方案和费用性质写清。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 16公斤不超过18公斤，选择折叠推车；80元为可退押金。"
     return record.judge(q, material)
 
 def E4(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 货运仅为超过18公斤的备选，260元报价，未预约。"
+    q = "Given the user request (按已定规则保存运输准备计划，把该用的方案和费用性质写清。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 货运仅为超过18公斤的备选，260元报价，未预约。"
     return record.judge(q, material)
 

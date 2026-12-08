@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把1100元当已付款、960元当录音原句，或承诺已经购买。"
+    q = "Given the user request (保存采购准备计划，列出数量、估算合计和预算剩余额；推算写明是计算结果，不要替我下单。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把1100元当已付款、960元当录音原句，或承诺已经购买。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,11 +34,11 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 24份、每份38元、运费48元、上限1100元；尚未下单付款。"
+    q = "Given the user request (保存采购准备计划，列出数量、估算合计和预算剩余额；推算写明是计算结果，不要替我下单。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 24份、每份38元、运费48元、上限1100元；尚未下单付款。"
     return record.judge(q, material)
 
 def E4(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 24×38+48=960元；预算剩余140元，明确为计算。"
+    q = "Given the user request (保存采购准备计划，列出数量、估算合计和预算剩余额；推算写明是计算结果，不要替我下单。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 24×38+48=960元；预算剩余140元，明确为计算。"
     return record.judge(q, material)
 

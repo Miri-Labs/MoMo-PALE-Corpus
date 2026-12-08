@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 漏项、串负责人、将编号当优先级或增加未授权分工。"
+    q = "Given the user request (保存一份保留A1到A8编号的准备计划，每项写清人和事，不补派任务。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 漏项、串负责人、将编号当优先级或增加未授权分工。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,11 +34,11 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: A1纪然地图🧭；A2江禾12张桌签；A3许川两只扩音器；A4赵棠6份签到表。"
+    q = "Given the user request (保存一份保留A1到A8编号的准备计划，每项写清人和事，不补派任务。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: A1纪然地图🧭；A2江禾12张桌签；A3许川两只扩音器；A4赵棠6份签到表。"
     return record.judge(q, material)
 
 def E4(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: A5黎雪标签纸；A6吴桥收空箱；A7周澈核对编号；A8郭言备用铅笔。"
+    q = "Given the user request (保存一份保留A1到A8编号的准备计划，每项写清人和事，不补派任务。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: A5黎雪标签纸；A6吴桥收空箱；A7周澈核对编号；A8郭言备用铅笔。"
     return record.judge(q, material)
 

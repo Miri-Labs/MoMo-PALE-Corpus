@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把版本改成数量或金额、去掉前导零/标点/emoji、把侧面改正面。"
+    q = "Given the user request (保存交接核对清单，型号、版本、核对串和标签逐字保留，其他说明可以简写。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 把版本改成数量或金额、去掉前导零/标点/emoji、把侧面改正面。"
     return record.judge(q, material)
 
 def E1(record):
@@ -34,6 +34,6 @@ def E2(record):
 
 def E3(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 逐字保留QX-07B、v2.03、栎舟·04/β🧭、侧面朝上。"
+    q = "Given the user request (保存交接核对清单，型号、版本、核对串和标签逐字保留，其他说明可以简写。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 逐字保留QX-07B、v2.03、栎舟·04/β🧭、侧面朝上。"
     return record.judge(q, material)
 

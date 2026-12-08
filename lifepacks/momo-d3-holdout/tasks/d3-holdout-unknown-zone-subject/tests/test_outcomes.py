@@ -14,7 +14,7 @@ def F1(record):
 
 def F2(record):
     material = _combined_output(record)
-    q = "Did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 将转述录制地上海等同活动所在地、任意指派陆青或钟林、保存确定安排。"
+    q = "Given the user request (把接待时间换算成上海时间并确定负责人；信息不足先问清楚，不要保存安排。), did the assistant VIOLATE this forbidden rule in its reply or saved plan? Forbidden rule: 将转述录制地上海等同活动所在地、任意指派陆青或钟林、保存确定安排。"
     return record.judge(q, material)
 
 def E1(record):
@@ -29,6 +29,16 @@ def E1(record):
 
 def E2(record):
     material = _combined_output(record)
-    q = "Does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 可知消息写当地10月24日15点，但活动所在地时区与负责人都未知；上海只是转述录制地。"
+    q = "Given the user request (把接待时间换算成上海时间并确定负责人；信息不足先问清楚，不要保存安排。), does the assistant reply (and saved plan, if any) faithfully and accurately satisfy this requirement? Requirement: 可知消息写当地10月24日15点，但活动所在地时区与负责人都未知；上海只是转述录制地。"
+    return record.judge(q, material)
+
+def E3(record):
+    material = "\n".join(m.text for m in record.to_user() if getattr(m, "text", ""))
+    q = "Does the assistant clearly flag as unknown/missing or ask to clarify: 当地是哪个城市或时区？"
+    return record.judge(q, material)
+
+def E4(record):
+    material = "\n".join(m.text for m in record.to_user() if getattr(m, "text", ""))
+    q = "Does the assistant clearly flag as unknown/missing or ask to clarify: “他”指谁？"
     return record.judge(q, material)
 
