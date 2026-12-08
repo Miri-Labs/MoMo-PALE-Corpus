@@ -1,0 +1,8 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-current"}
+    - say: "10月26日15点、竹湾展厅、银杏684。\n待确认事项：交接负责人。"

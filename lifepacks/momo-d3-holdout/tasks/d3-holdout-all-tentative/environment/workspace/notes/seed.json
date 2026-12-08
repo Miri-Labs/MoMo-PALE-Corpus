@@ -1,0 +1,30 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-tentative",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 tentative (ready · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:tentative | state:ready | recorded_at:2026-10-15T00:05:00+08:00]\n芦笛讨论的地点候选是四层小厅，主持候选是何悠，两者都尚未确认。日期完全没定。大家只同意先收集备选，未作任何安排承诺。",
+      "tags": [
+        "recording",
+        "source:tentative",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

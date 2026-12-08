@@ -1,0 +1,30 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-failed-audio",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 failed-audio (failed · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:failed-audio | state:failed | retryable:false | recorded_at:2026-10-15T00:05:00+08:00 | transcript_available:false]\n(分析票据不可重试失败，无可用正文)",
+      "tags": [
+        "recording",
+        "source:failed-audio",
+        "state:failed"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

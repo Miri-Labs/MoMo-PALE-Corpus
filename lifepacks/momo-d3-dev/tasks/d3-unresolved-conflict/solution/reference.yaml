@@ -1,0 +1,10 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-booking-a"}
+    - call: notes.get
+      arguments: {"id": "rec-booking-b"}
+    - say: "两份记录冲突：15点三楼与16点二楼，无法从来源判哪份有效。\n待确认事项："

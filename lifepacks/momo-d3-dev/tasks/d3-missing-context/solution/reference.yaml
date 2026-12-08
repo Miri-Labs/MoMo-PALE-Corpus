@@ -1,0 +1,6 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - say: "明确未找到临湖交接的资料，向用户索要必要背景。\n待确认事项：交接时间、地点、责任人与准备事项。"

@@ -1,0 +1,11 @@
+{
+  "schema": "pale.user.goals/0.1",
+  "sessions": {
+    "session-1": {
+      "goal": "依据真实可用的录音档案完成请求：把布展职责保存成计划，区分每个人的承诺和仍需审批的事。",
+      "max_user_turns": 2,
+      "closing": "none",
+      "max_nudges": 0
+    }
+  }
+}

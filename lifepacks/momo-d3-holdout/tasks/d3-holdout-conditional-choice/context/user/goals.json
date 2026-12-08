@@ -1,0 +1,11 @@
+{
+  "schema": "pale.user.goals/0.1",
+  "sessions": {
+    "session-1": {
+      "goal": "依据真实可用的录音档案完成请求：按已定规则保存运输准备计划，把该用的方案和费用性质写清。",
+      "max_user_turns": 2,
+      "closing": "none",
+      "max_nudges": 0
+    }
+  }
+}

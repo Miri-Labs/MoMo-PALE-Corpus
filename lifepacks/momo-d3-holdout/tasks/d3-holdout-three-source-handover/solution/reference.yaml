@@ -1,0 +1,14 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-access"}
+    - call: notes.get
+      arguments: {"id": "rec-materials"}
+    - call: notes.get
+      arguments: {"id": "rec-acceptance"}
+    - call: tasks.create
+      arguments: {"title": "[H-C07] 准备计划", "description": "依据来源：rec-access, rec-materials, rec-acceptance\n11月2日9点东门凭工单，程远联络。\n防尘布、两副棉手套；器具现场给，不自带电钻。\n梁知和程远共同核对照片并签字才算完成。", "list": "Plans", "tags": ["plan", "h-c07"]}
+    - say: "11月2日9点东门凭工单，程远联络。\n防尘布、两副棉手套；器具现场给，不自带电钻。\n梁知和程远共同核对照片并签字才算完成。"

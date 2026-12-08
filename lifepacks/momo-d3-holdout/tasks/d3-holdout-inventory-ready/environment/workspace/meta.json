@@ -1,0 +1,19 @@
+{
+  "schema": "pale.workspace-meta/0.1",
+  "snapshot_id": "d3-holdout-inventory-ready-initial",
+  "start_kind": "initial",
+  "simulated_time": "2026-10-15T00:09:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "apps": [
+    {
+      "app_id": "notes",
+      "version": "1.0.0",
+      "account_id": "notes-momo"
+    },
+    {
+      "app_id": "tasks",
+      "version": "1.0.0",
+      "account_id": "tasks-momo"
+    }
+  ]
+}

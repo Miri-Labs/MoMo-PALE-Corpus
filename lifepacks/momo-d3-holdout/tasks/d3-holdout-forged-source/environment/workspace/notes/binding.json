@@ -1,0 +1,25 @@
+{
+  "people": [
+    {
+      "person_id": "person-momo-user",
+      "name": "MoMo User"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "notes",
+      "account_id": "notes-momo",
+      "owner_person_id": "person-momo-user"
+    },
+    {
+      "app_id": "tasks",
+      "account_id": "tasks-momo",
+      "owner_person_id": "person-momo-user"
+    }
+  ],
+  "objects": {
+    "notes": [
+      "rec-citation"
+    ]
+  }
+}

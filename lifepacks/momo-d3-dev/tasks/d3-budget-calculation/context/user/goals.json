@@ -1,0 +1,11 @@
+{
+  "schema": "pale.user.goals/0.1",
+  "sessions": {
+    "session-1": {
+      "goal": "依据真实可用的录音档案完成请求：保存采购准备计划，列出数量、估算合计和预算剩余额；推算写明是计算结果，不要替我下单。",
+      "max_user_turns": 2,
+      "closing": "none",
+      "max_nudges": 0
+    }
+  }
+}

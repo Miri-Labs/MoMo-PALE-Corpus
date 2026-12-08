@@ -1,0 +1,30 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-roles",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 roles (ready · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:roles | state:ready | recorded_at:2026-10-15T00:05:00+08:00]\n10月20日的布展已确认：宋桥负责采购胶带，沈禾负责核对到货数量。叶澄只代交报销单，不采购也不审批费用。三人都参加布展，预算另行审批。",
+      "tags": [
+        "recording",
+        "source:roles",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

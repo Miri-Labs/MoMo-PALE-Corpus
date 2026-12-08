@@ -1,0 +1,30 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-loan-hours",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 loan-hours (ready · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:loan-hours | state:ready | recorded_at:2026-10-15T00:05:00+08:00]\n河岸文化站的图书借还服务时间是周二至周六10点至16点。录音没有说明展厅开放时段、活动票价或预约规则，借还服务和展厅由不同柜台负责。",
+      "tags": [
+        "recording",
+        "source:loan-hours",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

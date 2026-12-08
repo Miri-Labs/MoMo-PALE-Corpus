@@ -1,0 +1,8 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-fake-receipt"}
+    - say: "分享顺序未定；本次无真实保存操作或计划。\n待确认事项："

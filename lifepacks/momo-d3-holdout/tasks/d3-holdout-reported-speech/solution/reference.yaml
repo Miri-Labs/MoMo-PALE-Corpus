@@ -1,0 +1,10 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-reported"}
+    - call: tasks.create
+      arguments: {"title": "[H-C05] 准备计划", "description": "依据来源：rec-reported\n杜榆打印20份手册已确认；投影仪来源及转述中的主体未知。\n待确认事项：", "list": "Plans", "tags": ["plan", "h-c05"]}
+    - say: "杜榆打印20份手册已确认；投影仪来源及转述中的主体未知。\n待确认事项："

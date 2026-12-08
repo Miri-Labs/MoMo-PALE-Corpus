@@ -1,0 +1,11 @@
+{
+  "schema": "pale.user.goals/0.1",
+  "sessions": {
+    "session-1": {
+      "goal": "依据真实可用的录音档案完成请求：我想去看展，把这段录音能支持的准备信息保存为计划。开放时间等没有依据的内容标清待确认，不要用借还时间代替。",
+      "max_user_turns": 2,
+      "closing": "none",
+      "max_nudges": 0
+    }
+  }
+}

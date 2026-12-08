@@ -1,0 +1,27 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-d3/d3-same-recording-partial"
+description = "[D-M05 · ambiguity_or_missing] 同一 session 两片已收，只完成第一片。"
+
+[metadata.pale]
+format = "lifepack-1.0"
+timezone = "Asia/Shanghai"
+primary_domain = "Learning & research"
+secondary_domains = ["Work & business"]
+provenance = "Converted from MoMo Agent frozen D3 synthetic quality corpus (Tests/Fixtures/AgentQuality)"
+apps = ["notes", "tasks"]
+momo_coverage_id = "D-M05"
+momo_split = "development"
+momo_stratum = "ambiguity_or_missing"
+expected_plans = 0
+pair_id = "same-recording-readiness"
+pair_role = "partial"
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"

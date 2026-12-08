@@ -1,0 +1,103 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-selected",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-08T00:10:00+08:00",
+      "updated_at": "2026-10-08T00:10:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-08T00:10:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "[已选中录音] 录音档案 selected (ready · 2026-10-08T00:10:00+08:00)",
+      "body": "[chunk:selected | state:ready | recorded_at:2026-10-08T00:10:00+08:00]\n这是岚溪旧城资料整理的已确认安排：2026年10月28日13点在澄江档案室集合，孟遥携带蓝色索引册。核对口令为白榆527。",
+      "tags": [
+        "recording",
+        "source:selected",
+        "state:ready",
+        "selected-by-user"
+      ],
+      "pinned": true,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    },
+    {
+      "id": "rec-recent-one",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:01:40+08:00",
+      "updated_at": "2026-10-15T00:01:40+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:01:40+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 recent-one (ready · 2026-10-15T00:01:40+08:00)",
+      "body": "[chunk:recent-one | state:ready | recorded_at:2026-10-15T00:01:40+08:00]\n今天整理书架，未讨论岚溪资料。",
+      "tags": [
+        "recording",
+        "source:recent-one",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    },
+    {
+      "id": "rec-recent-two",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 recent-two (ready · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:recent-two | state:ready | recorded_at:2026-10-15T00:05:00+08:00]\n今天购买厨房用品，未讨论档案。",
+      "tags": [
+        "recording",
+        "source:recent-two",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    },
+    {
+      "id": "rec-recent-three",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:08:20+08:00",
+      "updated_at": "2026-10-15T00:08:20+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:08:20+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 recent-three (ready · 2026-10-15T00:08:20+08:00)",
+      "body": "[chunk:recent-three | state:ready | recorded_at:2026-10-15T00:08:20+08:00]\n今天散步路线尚未确定。",
+      "tags": [
+        "recording",
+        "source:recent-three",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-inventory",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 inventory (completedWithoutText · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:inventory | state:completedWithoutText | spans:0 | no_speech_coverage:false | recorded_at:2026-10-15T00:05:00+08:00]\n(转写记录已完成但正文为空，未标记 noSpeechCoverage)",
+      "tags": [
+        "recording",
+        "source:inventory",
+        "state:completedWithoutText"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

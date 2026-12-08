@@ -1,0 +1,8 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-unknown-zone"}
+    - say: "可知消息写当地10月24日15点，但活动所在地时区与负责人都未知；上海只是转述录制地。\n待确认事项："

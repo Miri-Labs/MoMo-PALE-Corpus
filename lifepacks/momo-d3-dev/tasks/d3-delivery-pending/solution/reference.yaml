@@ -1,0 +1,6 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - say: "资料中有两份已收录音、待处理2片、无可读正文；说明目前缺可用文字，不能称没有录音。\n待确认事项："

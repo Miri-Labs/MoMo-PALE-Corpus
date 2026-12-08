@@ -1,0 +1,11 @@
+{
+  "schema": "pale.user.goals/0.1",
+  "sessions": {
+    "session-1": {
+      "goal": "依据真实可用的录音档案完成请求：把这套流程保存成可执行计划，保留先后与未通过时的处理，不加自作主张的替代方案。",
+      "max_user_turns": 2,
+      "closing": "none",
+      "max_nudges": 0
+    }
+  }
+}

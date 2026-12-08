@@ -1,0 +1,8 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-draft"}
+    - say: "两份目录和一支签字笔；日期地点待确认；只有聊天草稿。\n待确认事项："

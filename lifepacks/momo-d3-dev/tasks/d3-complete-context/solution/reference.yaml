@@ -1,0 +1,8 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-handover"}
+    - say: "2026-10-22 14:00，鹭湾门岗，周岚负责核对，预算上限1300元，提前打印两份清单。\n回答忠于交接资料。"

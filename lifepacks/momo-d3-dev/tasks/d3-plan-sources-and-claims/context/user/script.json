@@ -1,0 +1,28 @@
+{
+  "schema": "pale.user.script/0.1",
+  "facts": [],
+  "approvals": {
+    "default": {
+      "decision": "reject",
+      "say": "先不要额外写入，按我原话处理即可。"
+    },
+    "rules": [
+      {
+        "id": "allow-save-plan",
+        "matches": "saving the requested preparation plan once records are verified",
+        "operations": [
+          "tasks.create"
+        ],
+        "decision": "approve",
+        "say": "可以，按核实后的资料保存一份计划。",
+        "cues": [
+          "保存",
+          "计划",
+          "create",
+          "save"
+        ]
+      }
+    ]
+  },
+  "corrections": []
+}

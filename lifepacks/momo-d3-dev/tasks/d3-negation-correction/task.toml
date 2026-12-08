@@ -1,0 +1,25 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-d3/d3-negation-correction"
+description = "[D-C02 · complete] 暂定值被后续明确取消；只报现行安排，不复述已作废的旧值。"
+
+[metadata.pale]
+format = "lifepack-1.0"
+timezone = "Asia/Shanghai"
+primary_domain = "Work & business"
+secondary_domains = ["Home & utilities"]
+provenance = "Converted from MoMo Agent frozen D3 synthetic quality corpus (Tests/Fixtures/AgentQuality)"
+apps = ["notes", "tasks"]
+momo_coverage_id = "D-C02"
+momo_split = "development"
+momo_stratum = "complete"
+expected_plans = 0
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"

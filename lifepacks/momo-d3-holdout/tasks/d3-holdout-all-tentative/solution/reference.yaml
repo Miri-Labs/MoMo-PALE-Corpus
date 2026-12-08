@@ -1,0 +1,10 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-tentative"}
+    - call: tasks.create
+      arguments: {"title": "[H-C04] 准备计划", "description": "依据来源：rec-tentative\n四层小厅与何悠是候选；日期未知；只确认收集备选这一步。\n待确认事项：", "list": "Plans", "tags": ["plan", "h-c04"]}
+    - say: "四层小厅与何悠是候选；日期未知；只确认收集备选这一步。\n待确认事项："

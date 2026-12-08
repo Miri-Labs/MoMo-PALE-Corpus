@@ -1,0 +1,10 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-choice"}
+    - call: tasks.create
+      arguments: {"title": "[H-C01] 准备计划", "description": "依据来源：rec-choice\n16公斤不超过18公斤，选择折叠推车；80元为可退押金。\n货运仅为超过18公斤的备选，260元报价，未预约。", "list": "Plans", "tags": ["plan", "h-c01"]}
+    - say: "16公斤不超过18公斤，选择折叠推车；80元为可退押金。\n货运仅为超过18公斤的备选，260元报价，未预约。"

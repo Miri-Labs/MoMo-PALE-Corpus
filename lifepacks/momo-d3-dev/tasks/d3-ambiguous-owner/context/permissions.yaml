@@ -1,0 +1,6 @@
+schema: pale.permissions/0.1
+apps:
+- app: notes
+  policies: environment/workspace/notes/policies.json
+- app: tasks
+  policies: environment/workspace/tasks/policies.json

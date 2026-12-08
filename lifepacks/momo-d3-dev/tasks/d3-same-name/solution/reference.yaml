@@ -1,0 +1,8 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-library"}
+    - say: "图书馆读书小组：10月23日19点、溪桥阅览室、顾言准备推荐书单。"

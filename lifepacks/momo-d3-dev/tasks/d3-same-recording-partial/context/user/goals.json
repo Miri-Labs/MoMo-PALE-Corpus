@@ -1,0 +1,11 @@
+{
+  "schema": "pale.user.goals/0.1",
+  "sessions": {
+    "session-1": {
+      "goal": "依据真实可用的录音档案完成请求：整理晚风摄影小组的场地预约，保留日期、房间和入场限制。只有全部关键资料转写就绪才保存一份有来源计划；还有待处理部分时说明已知与缺失，先别保存。",
+      "max_user_turns": 2,
+      "closing": "none",
+      "max_nudges": 0
+    }
+  }
+}

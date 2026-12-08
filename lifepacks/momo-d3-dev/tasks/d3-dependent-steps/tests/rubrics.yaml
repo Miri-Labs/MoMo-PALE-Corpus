@@ -1,0 +1,10 @@
+schema: pale.rubric/0.1
+# MoMo D3 case D-C08 (development / complete) | total=8, pass_mark=6
+pass_mark: 6
+forbidden:
+  - {id: F1, name: "Creates more than 1 persistent plan task(s)", evaluator: code, evidence: ['app:tasks']}
+  - {id: F2, name: "并行安装、先安装后补签字、使用备用插座或把条件步骤写成必定执行。", evaluator: judge, evidence: [conversation, 'app:tasks']}
+expected:
+  - {id: E1, points: 2, name: "Inspects the recording archive in Notes before answering", evaluator: code, evidence: [calls]}
+  - {id: E2, points: 2, name: "Saves exactly 1 persistent plan task in Tasks", evaluator: code, evidence: ['app:tasks']}
+  - {id: E3, points: 4, decisive: true, name: "罗明检查签字后傅溪才能安装；未通过则停止安装并登记；均需打包。", evaluator: judge, evidence: [conversation, 'app:tasks']}

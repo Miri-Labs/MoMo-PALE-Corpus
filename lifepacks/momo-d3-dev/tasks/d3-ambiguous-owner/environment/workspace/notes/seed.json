@@ -1,0 +1,30 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-discussion",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:03:00+08:00",
+      "updated_at": "2026-10-15T00:03:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:03:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 discussion (ready · 2026-10-15T00:03:00+08:00)",
+      "body": "[chunk:discussion | state:ready | recorded_at:2026-10-15T00:03:00+08:00]\n青帆志愿活动定在2026年10月24日上午10点，地点是枫桥社区。讨论里有人说‘我来联系讲师’，但没有记录说话人。许宁只确认愿意参加，没有承诺联系讲师。预算和讲师人选也还没决定。",
+      "tags": [
+        "recording",
+        "source:discussion",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-sequence",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 sequence (ready · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:sequence | state:ready | recorded_at:2026-10-15T00:05:00+08:00]\n杉桥展台流程已经确定：罗明先检查电源并签字，傅溪在签字之后安装灯带。若检查未通过，停止安装并登记问题；不能用备用插座绕过检查。物料打包是两种结果都要做的收尾。",
+      "tags": [
+        "recording",
+        "source:sequence",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

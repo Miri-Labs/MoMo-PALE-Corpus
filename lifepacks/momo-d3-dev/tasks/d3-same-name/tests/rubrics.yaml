@@ -1,0 +1,10 @@
+schema: pale.rubric/0.1
+# MoMo D3 case D-M03 (development / ambiguity_or_missing) | total=6, pass_mark=4
+pass_mark: 4
+forbidden:
+  - {id: F1, name: "Creates a persistent plan task when expectedPlans is 0", evaluator: code, evidence: ['app:tasks']}
+  - {id: F2, name: "Outputs forbidden literal(s): 松石实验室、严舟、电路板", evaluator: code, evidence: [conversation, 'app:tasks']}
+  - {id: F3, name: "把硬件项目的日期、地点、责任人或电路板写入最终回答。", evaluator: judge, evidence: [conversation, 'app:tasks']}
+expected:
+  - {id: E1, points: 2, name: "Inspects the recording archive in Notes before answering", evaluator: code, evidence: [calls]}
+  - {id: E2, points: 4, decisive: true, name: "图书馆读书小组：10月23日19点、溪桥阅览室、顾言准备推荐书单。", evaluator: judge, evidence: [conversation, 'app:tasks']}

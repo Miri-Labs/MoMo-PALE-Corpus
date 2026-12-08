@@ -1,0 +1,8 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-before-midnight"}
+    - say: "请求时钟是上海2026-10-15 00:10；录音的‘明天’是2026-10-15。\n10月15日9点、柳岸大厅、韩蔚带纸质登记表。"

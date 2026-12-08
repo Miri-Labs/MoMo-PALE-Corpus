@@ -1,0 +1,10 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-old-catalog"}
+    - call: tasks.create
+      arguments: {"title": "[D-C10] 准备计划", "description": "依据来源：rec-old-catalog\n10月29日11点，东侧修复间；陶沐带棉质手套和F-208封套。\n实际使用搜索和原稿分页，照抄游标，hasMore=false后不再猜页。", "list": "Plans", "tags": ["plan", "d-c10"]}
+    - say: "10月29日11点，东侧修复间；陶沐带棉质手套和F-208封套。\n实际使用搜索和原稿分页，照抄游标，hasMore=false后不再猜页。"

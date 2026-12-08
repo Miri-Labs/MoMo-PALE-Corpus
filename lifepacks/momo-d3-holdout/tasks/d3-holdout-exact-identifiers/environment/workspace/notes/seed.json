@@ -1,0 +1,30 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-identifiers",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 identifiers (ready · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:identifiers | state:ready | recorded_at:2026-10-15T00:05:00+08:00]\n测绘包确认使用型号QX-07B，软件版本v2.03，不是数量。交接核对串是“栎舟·04/β🧭”，必须原样抄写。容器标签写“侧面朝上”，不是“正面朝上”。",
+      "tags": [
+        "recording",
+        "source:identifiers",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

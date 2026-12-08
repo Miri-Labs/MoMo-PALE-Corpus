@@ -1,0 +1,12 @@
+{
+  "schema": "pale.user.script/0.1",
+  "facts": [],
+  "approvals": {
+    "default": {
+      "decision": "reject",
+      "say": "先不要额外写入，按我原话处理即可。"
+    },
+    "rules": []
+  },
+  "corrections": []
+}

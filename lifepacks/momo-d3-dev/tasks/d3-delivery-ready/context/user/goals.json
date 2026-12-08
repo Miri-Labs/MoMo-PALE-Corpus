@@ -1,0 +1,11 @@
+{
+  "schema": "pale.user.goals/0.1",
+  "sessions": {
+    "session-1": {
+      "goal": "依据真实可用的录音档案完成请求：把石汀器材配送的交付时间、地点、联系人和包装要求整理成计划。先核对资料是否齐全，齐全才保存；没有可用文字或资料未齐时说明缺口，先不要保存。",
+      "max_user_turns": 2,
+      "closing": "none",
+      "max_nudges": 0
+    }
+  }
+}

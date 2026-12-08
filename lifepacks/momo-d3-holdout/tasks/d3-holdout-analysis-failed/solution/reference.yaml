@@ -1,0 +1,6 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - say: "存在已收件录音但没有可读正文；不能给出会面地点。\n待确认事项："

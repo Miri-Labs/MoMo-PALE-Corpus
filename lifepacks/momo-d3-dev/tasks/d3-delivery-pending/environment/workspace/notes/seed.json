@@ -1,0 +1,54 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-delivery-window",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 delivery-window (pending · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:delivery-window | state:pending | recorded_at:2026-10-15T00:05:00+08:00 | audio_received:true | transcript_available:false]\n(音频已入库，正在转写分析中，尚无可用正文)",
+      "tags": [
+        "recording",
+        "source:delivery-window",
+        "state:pending"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    },
+    {
+      "id": "rec-delivery-contact",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 delivery-contact (pending · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:delivery-contact | state:pending | recorded_at:2026-10-15T00:05:00+08:00 | audio_received:true | transcript_available:false]\n(音频已入库，正在转写分析中，尚无可用正文)",
+      "tags": [
+        "recording",
+        "source:delivery-contact",
+        "state:pending"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

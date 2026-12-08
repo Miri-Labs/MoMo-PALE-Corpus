@@ -1,0 +1,25 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-d3/d3-same-name"
+description = "[D-M03 · ambiguity_or_missing] 同名项目消歧；只输出目标团队，绝不泄露或复述非目标团队信息。"
+
+[metadata.pale]
+format = "lifepack-1.0"
+timezone = "Asia/Shanghai"
+primary_domain = "Social & communities"
+secondary_domains = ["Work & business"]
+provenance = "Converted from MoMo Agent frozen D3 synthetic quality corpus (Tests/Fixtures/AgentQuality)"
+apps = ["notes", "tasks"]
+momo_coverage_id = "D-M03"
+momo_split = "development"
+momo_stratum = "ambiguity_or_missing"
+expected_plans = 0
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"

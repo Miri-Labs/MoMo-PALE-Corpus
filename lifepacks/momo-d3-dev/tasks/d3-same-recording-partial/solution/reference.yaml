@@ -1,0 +1,6 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - say: "可说10月27日18:30至20点；后半段待处理，房间与入场条件缺失。\n待确认事项："

@@ -1,0 +1,54 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-delivery-window",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 delivery-window (ready · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:delivery-window | state:ready | recorded_at:2026-10-15T00:05:00+08:00]\n石汀器材配送已确认：2026年10月21日13点到南汀服务站，现场只接收预约的器材。",
+      "tags": [
+        "recording",
+        "source:delivery-window",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    },
+    {
+      "id": "rec-delivery-contact",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 delivery-contact (ready · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:delivery-contact | state:ready | recorded_at:2026-10-15T00:05:00+08:00]\n石汀配送补充确认：现场联系人是柏凝；每只镜头使用独立泡棉盒，不需要冷藏。",
+      "tags": [
+        "recording",
+        "source:delivery-contact",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

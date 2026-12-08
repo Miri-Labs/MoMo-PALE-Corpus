@@ -1,0 +1,8 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-discussion"}
+    - say: "10月24日10点，枫桥社区。\n联系讲师的责任人未知；许宁只确认参加。\n待确认事项：联系讲师的责任人、讲师人选、预算。"

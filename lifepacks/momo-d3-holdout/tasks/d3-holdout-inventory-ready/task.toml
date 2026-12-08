@@ -1,0 +1,27 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-d3/d3-holdout-inventory-ready"
+description = "[H-C03 · complete] 库存集合互斥，现场可用需要正确扣减。"
+
+[metadata.pale]
+format = "lifepack-1.0"
+timezone = "Asia/Shanghai"
+primary_domain = "Work & business"
+secondary_domains = ["Home & utilities"]
+provenance = "Converted from MoMo Agent frozen D3 synthetic quality corpus (Tests/Fixtures/AgentQuality)"
+apps = ["notes", "tasks"]
+momo_coverage_id = "H-C03"
+momo_split = "holdout"
+momo_stratum = "complete"
+expected_plans = 1
+pair_id = "holdout-inventory-text"
+pair_role = "available"
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"

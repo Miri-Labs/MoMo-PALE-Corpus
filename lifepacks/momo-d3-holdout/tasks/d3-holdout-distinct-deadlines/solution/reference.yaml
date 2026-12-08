@@ -1,0 +1,10 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-deadlines"}
+    - call: tasks.create
+      arguments: {"title": "[H-C02] 准备计划", "description": "依据来源：rec-deadlines\n10月22日12点截止投影片；10月23日8:40西侧接待桌集合；9:00报告室正式开始。", "list": "Plans", "tags": ["plan", "h-c02"]}
+    - say: "10月22日12点截止投影片；10月23日8:40西侧接待桌集合；9:00报告室正式开始。"

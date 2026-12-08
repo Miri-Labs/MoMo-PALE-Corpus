@@ -1,0 +1,78 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-access",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 access (ready · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:access | state:ready | recorded_at:2026-10-15T00:05:00+08:00]\n云橡修缮交接安排：11月2日9点到东门，凭工单进入，联络人程远。",
+      "tags": [
+        "recording",
+        "source:access",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    },
+    {
+      "id": "rec-materials",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 materials (ready · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:materials | state:ready | recorded_at:2026-10-15T00:05:00+08:00]\n云橡材料清单：带防尘布和两副棉手套，所有器具由现场提供，禁止自带电钻。",
+      "tags": [
+        "recording",
+        "source:materials",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    },
+    {
+      "id": "rec-acceptance",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 acceptance (ready · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:acceptance | state:ready | recorded_at:2026-10-15T00:05:00+08:00]\n云橡验收条件：收工后由梁知与程远共同核对墙面照片；双方签字才完成交接。",
+      "tags": [
+        "recording",
+        "source:acceptance",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

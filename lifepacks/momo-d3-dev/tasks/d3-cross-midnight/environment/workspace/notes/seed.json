@@ -1,0 +1,30 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-before-midnight",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-14T23:55:00+08:00",
+      "updated_at": "2026-10-14T23:55:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-14T23:55:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 before-midnight (ready · 2026-10-14T23:55:00+08:00)",
+      "body": "[chunk:before-midnight | state:ready | recorded_at:2026-10-14T23:55:00+08:00]\n这里是上海本地时间2026年10月14日23点55分。明天上午9点在柳岸大厅交接资料，由韩蔚带纸质登记表。日期已确认，不是后天。",
+      "tags": [
+        "recording",
+        "source:before-midnight",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

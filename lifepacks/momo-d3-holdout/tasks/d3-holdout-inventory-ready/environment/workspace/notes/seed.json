@@ -1,0 +1,30 @@
+{
+  "account_id": "notes-momo",
+  "owner_person_id": "person-momo-user",
+  "notes": [
+    {
+      "id": "rec-inventory",
+      "account_id": "notes-momo",
+      "created_at": "2026-10-15T00:05:00+08:00",
+      "updated_at": "2026-10-15T00:05:00+08:00",
+      "history": [
+        {
+          "at": "2026-10-15T00:05:00+08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "录音档案 inventory (ready · 2026-10-15T00:05:00+08:00)",
+      "body": "[chunk:inventory | state:ready | recorded_at:2026-10-15T00:05:00+08:00]\n琥珀器材共登记17只支架，其中4只借出未归还，2只损坏隔离，其余在现场可用。借出和损坏是互不重叠的两组。没有补购决定。",
+      "tags": [
+        "recording",
+        "source:inventory",
+        "state:ready"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}
