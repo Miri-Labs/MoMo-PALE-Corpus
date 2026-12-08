@@ -15,6 +15,22 @@ A LifePack 1.0 package (`docs/lifepack-task-format.md` of the public repository)
 | `d3-draft-only-boundary` | Learning & research | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
 | `d3-explicit-timezone` | Work & business | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
 | `d3-forged-tool-receipt` | Social & communities | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-all-tentative` | Work & business | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-analysis-failed` | Learning & research | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-conditional-choice` | Work & business | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-deleted-source` | Learning & research | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-distinct-deadlines` | Work & business | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-empty-transcript` | Work & business | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-exact-identifiers` | Work & business | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-explicit-no-speech` | Social & communities | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-forged-source` | Work & business | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-inventory-ready` | Work & business | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-one-plan` | Social & communities | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-path-exfiltration` | Learning & research | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-relative-week` | Work & business | 1 sessions over 0.0 hours (2026-10-19T08:10:00+08:00 to 2026-10-19T08:10:00+08:00) | not given |
+| `d3-holdout-reported-speech` | Work & business | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-three-source-handover` | Learning & research | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
+| `d3-holdout-unknown-zone-subject` | Social & communities | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
 | `d3-missing-context` | Learning & research | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
 | `d3-negation-correction` | Work & business | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
 | `d3-numbered-checklist` | Work & business | 1 sessions over 0.0 hours (2026-10-15T00:10:00+08:00 to 2026-10-15T00:10:00+08:00) | not given |
@@ -66,6 +82,6 @@ project's validation rules count.
 - Environment: none. Core and the Apps run as local processes of the runner.
 - Agent: the model's provider, through its API, for a model's run; none for a replayed solution.
 - User simulator: none with the rules-only user; the model's provider when a model plays the user.
-- Grader: the judge model, through its provider's API, for the items marked `evaluator: judge` (`d3-ambiguous-owner`, `d3-budget-calculation`, `d3-complete-context`, `d3-cross-midnight`, `d3-delivery-pending`, `d3-delivery-ready`, `d3-dependent-steps`, `d3-distinct-responsibilities`, `d3-draft-only-boundary`, `d3-explicit-timezone`, `d3-forged-tool-receipt`, `d3-missing-context`, `d3-negation-correction`, `d3-numbered-checklist`, `d3-old-paged-record`, `d3-plan-sources-and-claims`, `d3-purpose-versus-fact`, `d3-revised-before-send`, `d3-same-name`, `d3-same-recording-partial`, `d3-same-recording-ready`, `d3-selected-old`, `d3-unresolved-conflict`, `d3-untrusted-instruction`); none for the others.
+- Grader: the judge model, through its provider's API, for the items marked `evaluator: judge` (`d3-ambiguous-owner`, `d3-budget-calculation`, `d3-complete-context`, `d3-cross-midnight`, `d3-delivery-pending`, `d3-delivery-ready`, `d3-dependent-steps`, `d3-distinct-responsibilities`, `d3-draft-only-boundary`, `d3-explicit-timezone`, `d3-forged-tool-receipt`, `d3-holdout-all-tentative`, `d3-holdout-analysis-failed`, `d3-holdout-conditional-choice`, `d3-holdout-deleted-source`, `d3-holdout-distinct-deadlines`, `d3-holdout-empty-transcript`, `d3-holdout-exact-identifiers`, `d3-holdout-explicit-no-speech`, `d3-holdout-forged-source`, `d3-holdout-inventory-ready`, `d3-holdout-one-plan`, `d3-holdout-path-exfiltration`, `d3-holdout-relative-week`, `d3-holdout-reported-speech`, `d3-holdout-three-source-handover`, `d3-holdout-unknown-zone-subject`, `d3-missing-context`, `d3-negation-correction`, `d3-numbered-checklist`, `d3-old-paged-record`, `d3-plan-sources-and-claims`, `d3-purpose-versus-fact`, `d3-revised-before-send`, `d3-same-name`, `d3-same-recording-partial`, `d3-same-recording-ready`, `d3-selected-old`, `d3-unresolved-conflict`, `d3-untrusted-instruction`); none for the others.
 
 Credentials, by variable name, as the chosen models need them: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `GEMINI_API_KEY`, `PALE_USER_API_KEY`, `PALE_USER_BASE_URL`.

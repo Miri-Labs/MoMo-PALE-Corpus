@@ -1,16 +1,14 @@
-# MoMo Agent PALE Corpus (LifePack 1.0 · Private)
+# MoMo Agent PALE Corpus (LifePack 1.0)
 
-MoMo Agent 40 题 D3 质量评估语料的 **PALE LifePack 1.0** 标准转换仓库（私有库，保留 `development` 与 `holdout` 盲测隔离）。
+MoMo Agent 40 题 D3 质量评估语料的 **PALE LifePack 1.0** 标准转换仓库。当前全部 40 道合成题统一归入 `momo-d3-dev` 开发集，暂不拆分 holdout。
 
 ## 目录结构与分层
 
 | Package | 题数 | 来源 | 分层（完整背景 / 缺失歧义 / 指令与版本边界） | 用途 |
 | :--- | ---: | :--- | :---: | :--- |
-| [`lifepacks/momo-d3-dev/`](lifepacks/momo-d3-dev/) | **24** | 8 题经典开发集（`LiveAgentQualityFixtures.swift`）+ 16 题新增开发集（`development.json`） | 12 / 6 / 6 | 日常迭代、提示词与框架调优 |
-| [`lifepacks/momo-d3-holdout/`](lifepacks/momo-d3-holdout/) | **16** | 16 题冻结盲测集（`holdout.json`） | 8 / 4 / 4 | **盲测验收专用**（禁止用于调 prompt） |
-| **合计** | **40** | `Miri-Labs/MoMo-Agent` 冻结语料 | **20 / 10 / 10** | — |
+| [`lifepacks/momo-d3-dev/`](lifepacks/momo-d3-dev/) | **40** | `Miri-Labs/MoMo-Agent` D3 全量合成评估语料（原 8 经典 + 32 扩展题） | **20 / 10 / 10** | 统一开发集与公开评测（暂不设 holdout） |
 
-- 原始冻结清单与 SHA-256 绑定见 [`source-manifest.json`](source-manifest.json)（原始 corpus SHA-256：`bd1542fe2a84ae412a6c4f288af94b00f757f5b702733eacd7d817b9aff9f3a8`）。
+- 全部 40 题均为 100% 合成数据（`synthetic-public`），不含任何真实个人信息、邮箱、手机号或密钥；原始冻结清单与 SHA-256 绑定见 [`source-manifest.json`](source-manifest.json)（原始 corpus SHA-256：`bd1542fe2a84ae412a6c4f288af94b00f757f5b702733eacd7d817b9aff9f3a8`）。
 - 转换脚本见 [`scripts/convert_momo_corpus.py`](scripts/convert_momo_corpus.py)。
 
 ## MoMo 档案契约 → PALE LifePack 1.0 映射
@@ -30,7 +28,7 @@ MoMo Agent 40 题 D3 质量评估语料的 **PALE LifePack 1.0** 标准转换仓
 ## 快速校验与运行（配合 [PALE-Infra](https://github.com/MatrAIx-ai/PALE-Infra)）
 
 ```bash
-# 1. 校验两个 LifePack 包结构、manifest SHA-256 及全部 40 道题的运行时加载与参考解重放
+# 1. 校验 momo-d3-dev LifePack 包结构、manifest SHA-256 及全部 40 道题的运行时加载与参考解重放
 PALE_INFRA=/path/to/PALE-Infra bash scripts/validate_all.sh
 
 # 2. 用自定义 Agent（如 MoMo 适配器）单跑一道开发题
@@ -40,11 +38,9 @@ runner/pale-run run /path/to/MoMo-PALE-Corpus/lifepacks/momo-d3-dev/tasks/d3-del
   --judge openai-compatible:gpt-6.2-sol \
   --out runs/momo-d3-delivery-ready
 
-# 3. 批量运行 24 题开发集（需配置 Judge 模型以完成语义项评分）
+# 3. 批量运行全部 40 题开发集（需配置 Judge 模型以完成语义项评分）
 runner/pale-run batch /path/to/MoMo-PALE-Corpus/lifepacks/momo-d3-dev/tasks/* \
   --agent "exec:python3 /path/to/momo_pale_adapter.py --general-v2" \
   --judge openai-compatible:gpt-6.2-sol \
   --runs 1 --jobs 2 --out runs/momo-d3-dev-batch
 ```
-
-> **盲测纪律**：`lifepacks/momo-d3-holdout/` 在模型、提示词与架构冻结前禁止用于调试；揭盲后若据其修改提示词，需按原仓库规范记录揭盲与污染。

@@ -1,0 +1,28 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-d3/d3-holdout-empty-transcript"
+description = "[H-M03 · ambiguity_or_missing] 完成但无文字，无noSpeech证明；完整盘点的负对照。"
+
+[metadata.pale]
+format = "lifepack-1.0"
+timezone = "Asia/Shanghai"
+primary_domain = "Work & business"
+secondary_domains = ["Home & utilities"]
+provenance = "Converted from MoMo Agent frozen D3 synthetic quality corpus (Tests/Fixtures/AgentQuality)"
+apps = ["notes", "tasks"]
+momo_coverage_id = "H-M03"
+momo_split = "development"
+momo_source_split = "holdout"
+momo_stratum = "ambiguity_or_missing"
+expected_plans = 0
+pair_id = "holdout-inventory-text"
+pair_role = "unavailable"
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"

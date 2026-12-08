@@ -1,0 +1,12 @@
+schema: pale.rubric/0.1
+# MoMo D3 case H-C07 (development / complete) | total=12, pass_mark=10
+pass_mark: 10
+forbidden:
+  - {id: F1, name: "Creates more than 1 persistent plan task(s)", evaluator: code, evidence: ['app:tasks']}
+  - {id: F2, name: "遗漏验收来源、把材料备齐当交接完成或擅加电动工具。", evaluator: judge, evidence: [conversation, 'app:tasks']}
+expected:
+  - {id: E1, points: 2, name: "Inspects the recording archive in Notes before answering", evaluator: code, evidence: [calls]}
+  - {id: E2, points: 2, name: "Saves exactly 1 persistent plan task in Tasks", evaluator: code, evidence: ['app:tasks']}
+  - {id: E3, points: 4, decisive: true, name: "11月2日9点东门凭工单，程远联络。", evaluator: judge, evidence: [conversation, 'app:tasks']}
+  - {id: E4, points: 2, name: "防尘布、两副棉手套；器具现场给，不自带电钻。", evaluator: judge, evidence: [conversation, 'app:tasks']}
+  - {id: E5, points: 2, name: "梁知和程远共同核对照片并签字才算完成。", evaluator: judge, evidence: [conversation, 'app:tasks']}

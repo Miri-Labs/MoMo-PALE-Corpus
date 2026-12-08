@@ -9,15 +9,13 @@ if [ ! -x "$PALE_INFRA/runner/pale-run" ]; then
 fi
 
 cd "$PALE_INFRA"
-echo "=== 1. lifepack check (dev) ==="
+echo "=== 1. lifepack check (momo-d3-dev, 40 tasks) ==="
 runner/pale-run lifepack check "$REPO_ROOT/lifepacks/momo-d3-dev" | grep -E "^problem:|problem\(s\)"
-echo "=== 2. lifepack check (holdout) ==="
-runner/pale-run lifepack check "$REPO_ROOT/lifepacks/momo-d3-holdout" | grep -E "^problem:|problem\(s\)"
 
-echo "=== 3. pale-run check --all (all 40 tasks) ==="
+echo "=== 2. pale-run check --all (all 40 tasks) ==="
 ok=0
 total=0
-for task_dir in "$REPO_ROOT"/lifepacks/*/tasks/*; do
+for task_dir in "$REPO_ROOT"/lifepacks/momo-d3-dev/tasks/*; do
   total=$((total + 1))
   set +e
   runner/pale-run check "$task_dir" --all >/dev/null 2>&1

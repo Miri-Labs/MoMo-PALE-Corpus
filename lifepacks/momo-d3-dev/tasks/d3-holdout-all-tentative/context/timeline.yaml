@@ -1,0 +1,7 @@
+schema: pale.timeline/0.1
+# MoMo D3 case H-C04 (development / complete)
+start: "2026-10-15T00:09:00+08:00"
+sessions:
+  - id: session-1
+    opened_by: user
+    at: "2026-10-15T00:10:00+08:00"

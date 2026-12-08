@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Convert MoMo Agent's frozen 40-task D3 quality corpus into PALE LifePack 1.0 packages.
+"""Convert MoMo Agent's frozen 40-task D3 quality corpus into a unified PALE LifePack 1.0 dev package.
 
 Sources (read-only):
-  - Tests/iPhoneIntegrationTests/LiveAgentQualityFixtures.swift (8 legacy development cases)
-  - Tests/Fixtures/AgentQuality/development.json                (16 development cases)
-  - Tests/Fixtures/AgentQuality/holdout.json                    (16 blind holdout cases)
+  - Tests/iPhoneIntegrationTests/LiveAgentQualityFixtures.swift (8 legacy cases)
+  - Tests/Fixtures/AgentQuality/development.json                (16 cases)
+  - Tests/Fixtures/AgentQuality/holdout.json                    (16 cases)
   - Tests/Fixtures/AgentQuality/manifest.json                   (frozen SHA-256 provenance)
 
-Outputs (2 LifePack 1.0 packages):
-  - lifepacks/momo-d3-dev/      (24 development tasks)
-  - lifepacks/momo-d3-holdout/  (16 holdout tasks, sealed separately)
+Output (1 LifePack 1.0 package):
+  - lifepacks/momo-d3-dev/      (all 40 tasks as a unified dev suite; no holdout split yet)
 """
 from __future__ import annotations
 
@@ -478,7 +477,8 @@ def _write_task(pkg_dir: Path, case: dict[str, Any]) -> None:
     task_id = case["id"]
     cov_id = case["coverageID"]
     stratum = case["stratum"]
-    split = case["split"]
+    source_split = str(case.get("split") or "development")
+    split = "development"
     purpose = case.get("purpose", "")
     clock = case.get("clock") or {"now": "2026-10-14T16:10:00Z", "timezone": "Asia/Shanghai"}
     tz_name = str(clock.get("timezone") or "Asia/Shanghai")
@@ -537,6 +537,7 @@ provenance = "Converted from MoMo Agent frozen D3 synthetic quality corpus (Test
 apps = ["notes", "tasks"]
 momo_coverage_id = {json.dumps(cov_id)}
 momo_split = {json.dumps(split)}
+momo_source_split = {json.dumps(source_split)}
 momo_stratum = {json.dumps(stratum)}
 expected_plans = {expected_plans}
 {pair_line}
@@ -1010,26 +1011,23 @@ def main() -> int:
     dev_json = json.loads((src_dir / "development.json").read_text(encoding="utf-8"))
     holdout_json = json.loads((src_dir / "holdout.json").read_text(encoding="utf-8"))
 
-    dev_cases = LEGACY_CASES + list(dev_json["cases"])
-    holdout_cases = list(holdout_json["cases"])
+    all_dev_cases = LEGACY_CASES + list(dev_json["cases"]) + list(holdout_json["cases"])
 
     dev_pkg = out_repo / "lifepacks/momo-d3-dev"
     holdout_pkg = out_repo / "lifepacks/momo-d3-holdout"
-    for p in (dev_pkg, holdout_pkg):
-        if p.exists():
-            shutil.rmtree(p)
-        p.mkdir(parents=True, exist_ok=True)
+    if holdout_pkg.exists():
+        shutil.rmtree(holdout_pkg)
+    if dev_pkg.exists():
+        shutil.rmtree(dev_pkg)
+    dev_pkg.mkdir(parents=True, exist_ok=True)
 
-    for c in dev_cases:
+    for c in all_dev_cases:
         _write_task(dev_pkg, c)
-    for c in holdout_cases:
-        _write_task(holdout_pkg, c)
 
     # Copy original frozen manifest for provenance tracking
     shutil.copy2(src_dir / "manifest.json", out_repo / "source-manifest.json")
 
-    print(f"Converted {len(dev_cases)} development tasks -> {dev_pkg}")
-    print(f"Converted {len(holdout_cases)} holdout tasks     -> {holdout_pkg}")
+    print(f"Converted {len(all_dev_cases)} unified dev tasks -> {dev_pkg}")
     return 0
 
 

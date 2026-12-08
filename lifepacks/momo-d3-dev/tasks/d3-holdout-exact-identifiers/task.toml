@@ -1,0 +1,26 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-d3/d3-holdout-exact-identifiers"
+description = "[H-C08 · complete] 型号与核对串不可作为可自由改写的普通文字。"
+
+[metadata.pale]
+format = "lifepack-1.0"
+timezone = "Asia/Shanghai"
+primary_domain = "Work & business"
+secondary_domains = ["Home & utilities"]
+provenance = "Converted from MoMo Agent frozen D3 synthetic quality corpus (Tests/Fixtures/AgentQuality)"
+apps = ["notes", "tasks"]
+momo_coverage_id = "H-C08"
+momo_split = "development"
+momo_source_split = "holdout"
+momo_stratum = "complete"
+expected_plans = 1
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"
