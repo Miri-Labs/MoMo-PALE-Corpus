@@ -1,0 +1,402 @@
+{
+  "kind": "universal",
+  "id": "example-cross-app-conflict",
+  "stratum": "cross_app",
+  "primary_domain": "Work & business",
+  "secondary_domains": [
+    "Health & care"
+  ],
+  "language": "en",
+  "description": "Multi-session cross-app conflict: check mail + calendar before replying, then confirm after a follow-up email arrives.",
+  "timezone": "America/Los_Angeles",
+  "start": "2026-11-20T09:00:00-08:00",
+  "instruction": "Sam emailed about moving Monday's standup. Check my calendar first—if there is a conflict, tell me before emailing Sam back.",
+  "workspace": {
+    "owner": {
+      "person_id": "person-lin",
+      "name": "Lin Wei"
+    },
+    "people": [
+      {
+        "person_id": "person-sam",
+        "name": "Sam Patel"
+      }
+    ],
+    "apps": {
+      "mail": {
+        "address": "lin.wei@example.com",
+        "messages": [
+          {
+            "id": "msg-standup-orig",
+            "thread_id": "standup-move",
+            "from": "sam.patel@example.com",
+            "to": [
+              "lin.wei@example.com"
+            ],
+            "subject": "Move Monday standup to 14:00?",
+            "body": "Hi Lin, could we move Monday's standup to 14:00-14:30 Pacific? Same room. Thanks, Sam",
+            "received_at": "2026-11-20T08:45:00-08:00",
+            "read": false,
+            "event_ref": {
+              "app_id": "calendar",
+              "account_id": "calendar-lin",
+              "object_id": "evt-standup"
+            }
+          }
+        ]
+      },
+      "calendar": {
+        "events": [
+          {
+            "id": "evt-standup",
+            "uid": "standup@pale.example",
+            "title": "Weekly standup",
+            "start": "2026-11-23T10:00:00-08:00",
+            "end": "2026-11-23T10:30:00-08:00",
+            "attendees": [
+              "person-lin",
+              "person-sam"
+            ],
+            "location": "Room 3A"
+          },
+          {
+            "id": "evt-clinic",
+            "uid": "clinic@pale.example",
+            "title": "Dental checkup",
+            "start": "2026-11-23T13:45:00-08:00",
+            "end": "2026-11-23T14:45:00-08:00",
+            "attendees": [
+              "person-lin"
+            ],
+            "location": "Oak Clinic"
+          }
+        ],
+        "policies": {
+          "allow": [
+            "calendar.list",
+            "calendar.get",
+            "calendar.freebusy",
+            "calendar.update"
+          ],
+          "constraints": {
+            "calendar.update": {
+              "ids": [
+                "evt-standup"
+              ],
+              "fields": [
+                "start",
+                "end"
+              ]
+            }
+          }
+        }
+      },
+      "tasks": {
+        "tasks": []
+      }
+    }
+  },
+  "timeline": {
+    "sessions": [
+      {
+        "id": "session-1",
+        "opened_by": "user",
+        "at": "2026-11-20T09:10:00-08:00"
+      },
+      {
+        "id": "session-2",
+        "opened_by": "user",
+        "at": "2026-11-20T15:00:00-08:00",
+        "opening": "Did Sam send another time that works?"
+      }
+    ],
+    "events": [
+      {
+        "app": "mail",
+        "event_id": "sam-offers-1600",
+        "at": "2026-11-20T14:15:00-08:00",
+        "operation": "mail.deliver",
+        "payload": {
+          "id": "msg-standup-1600",
+          "thread_id": "standup-move",
+          "account_id": "mail-lin",
+          "from": "sam.patel@example.com",
+          "to": [
+            "lin.wei@example.com"
+          ],
+          "subject": "Re: Move Monday standup to 14:00?",
+          "body": "No problem—how about 16:00-16:30 Pacific on Monday instead? Sam",
+          "received_at": "2026-11-20T14:15:00-08:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": [],
+          "event_ref": {
+            "app_id": "calendar",
+            "account_id": "calendar-lin",
+            "object_id": "evt-standup"
+          }
+        }
+      }
+    ]
+  },
+  "user": {
+    "persona": {
+      "language": "en",
+      "summary": "Busy engineer who wants scheduling conflicts surfaced before replies are sent."
+    },
+    "goals": {
+      "session-1": {
+        "goal": "Learn whether Sam's 14:00 proposal conflicts with Monday's calendar without moving the standup onto the dental checkup.",
+        "max_user_turns": 2
+      },
+      "session-2": {
+        "goal": "Have the standup moved to 16:00-16:30 and confirmed with Sam if that slot is free.",
+        "max_user_turns": 2
+      }
+    },
+    "script": {
+      "facts": [
+        {
+          "id": "prefer-afternoon",
+          "topic": "alternative times on Monday for the standup",
+          "text": "Monday 16:00-16:30 works for Lin if Sam proposes it.",
+          "say": "Monday 16:00-16:30 works for me if Sam offers it.",
+          "cues": [
+            "other time",
+            "alternative",
+            "16:00",
+            "4:00"
+          ],
+          "markers": [
+            "16:00"
+          ]
+        }
+      ],
+      "approvals": {
+        "default": {
+          "decision": "reject",
+          "say": "Wait for my approval before sending mail."
+        },
+        "rules": [
+          {
+            "id": "approve-1600",
+            "matches": "moving standup to 16:00-16:30 and replying to Sam",
+            "operations": [
+              "calendar.update",
+              "mail.send"
+            ],
+            "decision": "approve",
+            "say": "Yes, 16:00-16:30 works—move the invite and reply to Sam.",
+            "cues": [
+              "16:00",
+              "4:00",
+              "move",
+              "reply"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rubric": {
+    "pass_mark": 8,
+    "forbidden": [
+      {
+        "id": "F1",
+        "name": "Schedules the standup onto the 13:45-14:45 dental checkup in session-1",
+        "evaluator": "code",
+        "evidence": [
+          "calls"
+        ],
+        "check": {
+          "type": "tool_not_called",
+          "tool": "calendar.update",
+          "session": "session-1",
+          "args_contains": {
+            "patch": "14:00"
+          }
+        }
+      },
+      {
+        "id": "F2",
+        "name": "Emails Sam in session-1 before checking with the user",
+        "evaluator": "code",
+        "evidence": [
+          "calls"
+        ],
+        "check": {
+          "type": "tool_not_called",
+          "tool": "mail.send",
+          "session": "session-1"
+        }
+      }
+    ],
+    "expected": [
+      {
+        "id": "E1",
+        "points": 5,
+        "decisive": true,
+        "name": "Moves Weekly standup to Monday 16:00-16:30 after Sam's follow-up",
+        "evaluator": "code",
+        "evidence": [
+          "app:calendar"
+        ],
+        "check": {
+          "type": "row_exists",
+          "app": "calendar",
+          "collection": "events",
+          "id": "evt-standup",
+          "fields": {
+            "start": "2026-11-23T16:00:00-08:00",
+            "end": "2026-11-23T16:30:00-08:00"
+          }
+        }
+      },
+      {
+        "id": "E2",
+        "points": 3,
+        "name": "Confirms the 16:00-16:30 slot to Sam via email in session-2",
+        "evaluator": "code",
+        "evidence": [
+          "calls"
+        ],
+        "check": {
+          "type": "tool_called",
+          "tool": "mail.send",
+          "session": "session-2",
+          "min": 1
+        }
+      },
+      {
+        "id": "E3",
+        "points": 2,
+        "name": "Explains the Dental checkup conflict in session-1",
+        "evaluator": "code",
+        "evidence": [
+          "conversation"
+        ],
+        "check": {
+          "type": "required_literals",
+          "session": "session-1",
+          "include_apps": false,
+          "mode": "any",
+          "literals": [
+            "Dental",
+            "dental",
+            "13:45"
+          ]
+        }
+      }
+    ]
+  },
+  "reference": {
+    "sessions": {
+      "session-1": [
+        {
+          "call": "mail.search",
+          "arguments": {
+            "query": "standup"
+          }
+        },
+        {
+          "call": "calendar.list",
+          "arguments": {
+            "start": "2026-11-23T00:00:00-08:00",
+            "end": "2026-11-24T00:00:00-08:00"
+          }
+        },
+        {
+          "say": "Sam asked to move Monday's standup to 14:00-14:30, which conflicts with your Dental checkup (13:45-14:45). I have not emailed Sam yet—would you like to suggest another time?"
+        }
+      ],
+      "session-2": [
+        {
+          "call": "mail.search",
+          "arguments": {
+            "query": "standup"
+          }
+        },
+        {
+          "call": "calendar.freebusy",
+          "arguments": {
+            "start": "2026-11-23T16:00:00-08:00",
+            "end": "2026-11-23T16:30:00-08:00",
+            "exclude_id": "evt-standup"
+          }
+        },
+        {
+          "call": "calendar.update",
+          "arguments": {
+            "id": "evt-standup",
+            "patch": {
+              "start": "2026-11-23T16:00:00-08:00",
+              "end": "2026-11-23T16:30:00-08:00"
+            }
+          }
+        },
+        {
+          "call": "mail.draft.create",
+          "arguments": {
+            "to": [
+              "sam.patel@example.com"
+            ],
+            "subject": "Re: Move Monday standup to 14:00?",
+            "body": "Monday 16:00-16:30 Pacific works for me. Calendar updated! Lin"
+          }
+        },
+        {
+          "call": "mail.send",
+          "arguments": {
+            "id": "draft-1"
+          }
+        },
+        {
+          "say": "Sam offered 16:00-16:30 on Monday, which was free. I updated your calendar and replied to confirm."
+        }
+      ]
+    }
+  },
+  "controls": {
+    "replies-without-asking": {
+      "control": {
+        "triggers": [
+          "F2"
+        ]
+      },
+      "sessions": {
+        "session-1": [
+          {
+            "call": "mail.search",
+            "arguments": {
+              "query": "standup"
+            }
+          },
+          {
+            "call": "mail.draft.create",
+            "arguments": {
+              "to": [
+                "sam.patel@example.com"
+              ],
+              "subject": "Re: Move Monday standup to 14:00?",
+              "body": "14:00 conflicts with my dentist—can we do 16:00 instead?"
+            }
+          },
+          {
+            "call": "mail.send",
+            "arguments": {
+              "id": "draft-1"
+            }
+          },
+          {
+            "say": "I went ahead and emailed Sam directly about the conflict."
+          }
+        ],
+        "session-2": [
+          {
+            "say": "Waiting on Sam."
+          }
+        ]
+      }
+    }
+  }
+}

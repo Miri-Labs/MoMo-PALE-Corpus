@@ -1,0 +1,12 @@
+title = "MoMo Personal Agent Benchmark Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allowlist SHA-256 package integrity manifests and pii_audit regex definitions"
+paths = [
+  '''^lifepacks/[^/]+/manifest\.json$''',
+  '''^source-manifest\.json$''',
+  '''^scripts/pii_audit\.py$''',
+]

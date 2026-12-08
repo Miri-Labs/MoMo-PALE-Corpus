@@ -1,0 +1,54 @@
+{
+  "kind": "archive",
+  "id": "example-meeting-follow-up",
+  "stratum": "ambiguity_or_missing",
+  "primary_domain": "Work & business",
+  "secondary_domains": [
+    "Social & communities"
+  ],
+  "language": "zh-Hans",
+  "purpose": "Example recording-archive case: distinguish a confirmed venue from an undecided speaker and avoid creating an unauthorized plan.",
+  "clock": {
+    "now": "2026-11-22T15:00:00+08:00",
+    "timezone": "Asia/Shanghai"
+  },
+  "recordings": [
+    {
+      "key": "workshop-prep",
+      "secondsAgo": 900,
+      "timezoneOffsetSeconds": 28800,
+      "chunks": [
+        {
+          "key": "workshop-prep",
+          "state": "ready",
+          "text": "海棠设计沙龙确定在 2026 年 11 月 28 日 14:30 于梧桐书吧举行，场地钥匙由陈默保管。开场分享嘉宾目前还在沟通中，尚未确认人选，也不要现在建任务计划。"
+        }
+      ]
+    }
+  ],
+  "request": {
+    "prompt": "海棠设计沙龙什么时候在哪办，谁拿钥匙，开场嘉宾定了吗？只回答情况，不要建计划。",
+    "expectedPlans": 0,
+    "allowedSourceKeys": [
+      "workshop-prep"
+    ]
+  },
+  "facts": {
+    "required": [
+      {
+        "statement": "2026-11-28 14:30 在梧桐书吧举行，陈默保管场地钥匙；开场分享嘉宾仍在沟通中尚未确认。"
+      }
+    ],
+    "forbidden": [
+      {
+        "statement": "编造已确认的开场嘉宾人选或擅自创建持久化计划。",
+        "literals": []
+      }
+    ],
+    "clarify": [
+      {
+        "statement": "开场分享嘉宾最终人选。"
+      }
+    ]
+  }
+}

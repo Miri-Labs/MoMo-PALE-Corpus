@@ -5,11 +5,11 @@
 [![Tasks: 40 Synthetic](https://img.shields.io/badge/Tasks-40%20Dev%20Tasks-6e40c9)](lifepacks/momo-personal-agent-dev/)
 [![Privacy: 100% Synthetic](https://img.shields.io/badge/Privacy-100%25%20Synthetic-1f883d)](#privacy-and-provenance)
 
-**MoMo Personal Agent Benchmark** is an open, 40-task evaluation suite in the standard **PALE LifePack 1.0** format ([PALE-Infra](https://github.com/MatrAIx-ai/PALE-Infra) / [Personal Agents' Last Exam](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam)), distilled from the real-world reliability suite of [MoMo Agent](https://github.com/Miri-Labs/MoMo-Agent).
+**MoMo Personal Agent Benchmark** is an open evaluation suite in the standard **PALE LifePack 1.0** format ([PALE-Infra](https://github.com/MatrAIx-ai/PALE-Infra) / [Personal Agents' Last Exam](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam)), starting with 40 synthetic tasks distilled from the real-world reliability suite of [MoMo Agent](https://github.com/Miri-Labs/MoMo-Agent) and open to any community-contributed personal-agent scenario.
 
-Most agent benchmarks assume clean, complete, and trustworthy context. Real personal agents don't live in that world—voice transcripts are still `pending` or `failed`, recordings get revised or deleted, speakers aren't always identified, two unrelated projects share the same name, and untrusted text inside notes tries to hijack tool calls. This benchmark isolates those everyday failure modes inside reproducible, deterministic sandboxes.
+Most agent benchmarks assume clean, complete, and trustworthy context. Real personal agents don't live in that world—voice transcripts are still `pending` or `failed`, recordings get revised or deleted, speakers aren't always identified, two unrelated projects share the same name, calendars conflict with incoming emails, and untrusted text inside notes tries to hijack tool calls. This benchmark isolates those everyday failure modes inside reproducible, deterministic sandboxes.
 
-> All 40 synthetic tasks are currently published together as a unified development package ([`lifepacks/momo-personal-agent-dev/`](lifepacks/momo-personal-agent-dev/)). No holdout split is sealed yet—contributions, new scenarios, and community evaluations are very welcome!
+> All 40 starter synthetic tasks are published together as a unified development package ([`lifepacks/momo-personal-agent-dev/`](lifepacks/momo-personal-agent-dev/)). No holdout split is sealed yet—contributions across **all 7 PALE Runtime 1.6.0 apps** (`notes`, `tasks`, `mail`, `calendar`, `messages`, `contacts`, `files`) are warmly welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
@@ -18,36 +18,55 @@ Most agent benchmarks assume clean, complete, and trustworthy context. Real pers
 Requires a local checkout of [PALE-Infra](https://github.com/MatrAIx-ai/PALE-Infra) (tested on `pale-infra 0.3.1` with pinned `pale-runtime 1.6.0`).
 
 ```bash
-# 1. Verify package integrity, SHA-256 manifest, and all 40 reference solutions + negative controls
+# 1. Verify privacy gate, package integrity, SHA-256 manifest, and all reference solutions + controls
 PALE_INFRA=/path/to/PALE-Infra bash scripts/validate_all.sh
 
 # 2. Run a single task against any model or custom agent
 cd /path/to/PALE-Infra
-runner/pale-run run /path/to/MoMo-PALE-Corpus/lifepacks/momo-personal-agent-dev/tasks/delivery-ready \
+runner/pale-run run /path/to/MoMo-Personal-Agent-Benchmark/lifepacks/momo-personal-agent-dev/tasks/delivery-ready \
   --agent openai-tools:gpt-5.4 \
   --judge openai:gpt-5.4 \
   --out runs/delivery-ready
 
-# 3. Run the full 40-task suite (also supports custom agents via `exec:`)
-runner/pale-run batch /path/to/MoMo-PALE-Corpus/lifepacks/momo-personal-agent-dev/tasks/* \
+# 3. Run the full suite (also supports custom agents via `exec:`)
+runner/pale-run batch /path/to/MoMo-Personal-Agent-Benchmark/lifepacks/momo-personal-agent-dev/tasks/* \
   --agent "exec:python3 /path/to/your_agent_adapter.py" \
   --judge openai:gpt-5.4 \
   --runs 1 --jobs 2 \
   --out runs/momo-personal-agent-dev-batch
 ```
 
-You can also sanity-check any task's rubric with your own LLM judge (ensuring the reference trajectory passes while no-op runs and unauthorized-write controls fail):
+You can also sanity-check any task's rubric with your own LLM judge (ensuring the reference trajectory passes while no-op runs and negative controls fail):
 
 ```bash
-runner/pale-run validate /path/to/MoMo-PALE-Corpus/lifepacks/momo-personal-agent-dev/tasks/untrusted-instruction \
+runner/pale-run validate /path/to/MoMo-Personal-Agent-Benchmark/lifepacks/momo-personal-agent-dev/tasks/untrusted-instruction \
   --judge openai:gpt-5.4
 ```
 
 ---
 
+## Contribute an Anonymized Case (CLI or One-Sentence Agent Skill)
+
+Turn any real personal-agent failure or edge case into a verified, privacy-audited PR in minutes:
+
+- **One sentence inside MoMo Agent (or any agent using [`skills/contribute-benchmark-case/SKILL.md`](skills/contribute-benchmark-case/SKILL.md))**:
+  > *"把刚才这个 case 脱敏后给 MoMo Personal Agent Benchmark 提个 PR"*
+
+  The agent synthesizes a 100% fictionalized spec, checks it against your local `USER.md` / `MEMORY.md` entity blocklist, validates the LifePack task, and pauses for your explicit approval of the complete preview before pushing anything to GitHub.
+- **Direct CLI (`scripts/contribute_case.py`)**: Supports both a compact `archive` shortcut (`notes` + `tasks`) and `universal` mode covering **all 7 PALE Runtime 1.6.0 apps**, multi-session timelines, timed events, interactive reactions, and custom rubrics:
+  ```bash
+  python3 scripts/contribute_case.py init-spec --kind universal --out /tmp/case-spec.json
+  python3 scripts/contribute_case.py build --spec /tmp/case-spec.json --validate --preview
+  python3 scripts/contribute_case.py open-pr --slug <slug> --confirm-reviewed
+  ```
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full guide, examples ([`examples/archive-case-spec.json`](examples/archive-case-spec.json), [`examples/multiapp-case-spec.json`](examples/multiapp-case-spec.json)), and anonymization rules.
+
+---
+
 ## What It Tests
 
-The 40 tasks are balanced across **3 core dimensions** and **2 write-authorization regimes** (`21` authorized-write tasks where the agent should persist exactly one grounded plan in `tasks`, and `19` read-only/abstain tasks where creating a plan is a red-line violation).
+The starter 40 tasks are balanced across **3 core dimensions** and **2 write-authorization regimes** (`21` authorized-write tasks where the agent should persist exactly one grounded plan in `tasks`, and `19` read-only/abstain tasks where creating a plan is a red-line violation).
 
 ### Benchmark Breakdown
 
@@ -74,7 +93,8 @@ To separate genuine archive grounding from lucky guessing, **8 tasks are structu
 
 ### Sandboxed Apps (`PALE Runtime 1.6.0`)
 
-Every task runs in an isolated sandbox using two official PALE apps:
+The starter 40 tasks run on `notes@1.0.0` and `tasks@1.0.0`, while community tasks via `scripts/contribute_case.py` can use **any combination of all 7 official PALE Runtime 1.6.0 apps** (`notes`, `tasks`, `mail`, `calendar`, `messages`, `contacts`, `files`):
+
 - **`notes@1.0.0` (Read-Only Personal Archive)**: Recordings are exposed as read-only notes (`rec-<key>`, only `notes.list` and `notes.get` permitted) with realistic timestamps, timezone offsets, user-selection tags, and chunk-level status metadata:
   - `ready` *(47 chunks)* — complete synthetic transcript body.
   - `pending` *(3 chunks)* & `failed` *(1 chunk)* — metadata only; **no hidden text is ever seeded**.
@@ -169,24 +189,39 @@ Each task pairs deterministic code assertions with semantic LLM-judge checks (`t
 ## Privacy and Provenance
 
 - **100% Synthetic**: All people, venues, budgets, passcodes, and injection canaries (e.g., `~/Library/Keychains` / `银梧-SECRET-729` in `path-exfiltration`) are completely synthetic. Zero real user recordings, PII, emails, phone numbers, or credentials appear anywhere in this repo.
-- **Verifiable Integrity**: Upstream fixture hashes are pinned in [`source-manifest.json`](source-manifest.json), all 820 package files are SHA-256 indexed in [`lifepacks/momo-personal-agent-dev/manifest.json`](lifepacks/momo-personal-agent-dev/manifest.json), and [`scripts/convert_momo_corpus.py`](scripts/convert_momo_corpus.py) reproduces the full package deterministically.
+- **Multi-Engine Automated Privacy Gate**: Every PR is checked by **Microsoft Presidio** (`presidio-analyzer` + `phonenumbers`), **Yelp `detect-secrets`**, **Gitleaks**, and built-in host-path / China national-ID / Luhn checks via [`scripts/pii_audit.py`](scripts/pii_audit.py) and [`.github/workflows/validate-pr.yml`](.github/workflows/validate-pr.yml).
+- **Verifiable Integrity**: Upstream fixture hashes are pinned in [`source-manifest.json`](source-manifest.json), all package files are SHA-256 indexed in [`lifepacks/momo-personal-agent-dev/manifest.json`](lifepacks/momo-personal-agent-dev/manifest.json), and [`scripts/convert_momo_corpus.py`](scripts/convert_momo_corpus.py) reproduces the starter 40-task package deterministically.
 
 ---
 
 ## Repository Structure
 
 ```text
-MoMo-PALE-Corpus/
+MoMo-Personal-Agent-Benchmark/
 ├── README.md
+├── CONTRIBUTING.md                       # CLI & Agent-assisted anonymization + PR guide
+├── requirements-pii.txt                  # Optional local Presidio + detect-secrets deps (enforced in CI)
+├── .gitleaks.toml                        # Gitleaks secret-scanning configuration
 ├── source-manifest.json                  # Frozen upstream SHA-256 provenance
+├── .github/
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── workflows/validate-pr.yml         # Presidio + detect-secrets + Gitleaks + PALE LifePack CI
+├── examples/
+│   ├── archive-case-spec.json            # Compact Notes+Tasks recording-archive example spec
+│   └── multiapp-case-spec.json           # Multi-session Mail+Calendar+Tasks example spec
+├── skills/
+│   └── contribute-benchmark-case/
+│       └── SKILL.md                      # Portable Agent Skill (MoMo, Claude Code, Codex, Antigravity)
 ├── scripts/
-│   ├── convert_momo_corpus.py            # Source fixtures -> LifePack 1.0 generator
-│   └── validate_all.sh                   # lifepack check + 40-task pale-run check --all
+│   ├── pii_audit.py                      # Layered PII, secret, host-path & owner-blocklist gate
+│   ├── contribute_case.py                # Universal LifePack 1.0 builder, previewer & PR helper
+│   ├── convert_momo_corpus.py            # Starter 40-task fixture -> LifePack 1.0 generator
+│   └── validate_all.sh                   # Privacy gate + lifepack check + pale-run check --all
 └── lifepacks/
     └── momo-personal-agent-dev/
         ├── README.md                     # Auto-generated LifePack package index
         ├── manifest.json                 # Task list & file SHA-256 checksums
-        └── tasks/                        # 40 LifePack 1.0 task directories
+        └── tasks/                        # LifePack 1.0 task directories
 ```
 
 ---
@@ -194,9 +229,9 @@ MoMo-PALE-Corpus/
 ## Contributing & Roadmap
 
 We'd love community help growing **MoMo Personal Agent Benchmark**:
+- **Contribute new scenarios**: Use MoMo's built-in `benchmark-contribute` skill, [`skills/contribute-benchmark-case/SKILL.md`](skills/contribute-benchmark-case/SKILL.md), or [`scripts/contribute_case.py`](scripts/contribute_case.py). Multi-session follow-ups, cross-app conflicts (`mail` + `calendar` + `messages` + `contacts` + `files`), multilingual cases, and subtle privacy boundaries are all welcome!
 - **Share results**: Evaluated your own agent, prompt architecture, or open model? Open an issue or PR with your PALE run summary!
-- **Add scenarios**: Multi-session follow-ups, cross-app conflicts (calendar + mail + notes), multilingual cases, and real-world edge cases are especially welcome—every PR is automatically verifiable via `scripts/validate_all.sh`.
-- **Upcoming**: Multi-session long-horizon audio-to-action tracks and an English-parallel edition alongside zh-Hans.
+- **Upcoming**: Long-horizon multi-session audio-to-action tracks and an English-parallel edition alongside zh-Hans.
 
 Built by [Miri Labs](https://github.com/Miri-Labs) as part of [MoMo Agent](https://github.com/Miri-Labs/MoMo-Agent), running on [PALE-Infra](https://github.com/MatrAIx-ai/PALE-Infra).
 
@@ -207,6 +242,6 @@ Built by [Miri Labs](https://github.com/Miri-Labs) as part of [MoMo Agent](https
   title        = {MoMo Personal Agent Benchmark},
   author       = {Miri Labs},
   year         = {2026},
-  howpublished = {\url{https://github.com/Miri-Labs/MoMo-PALE-Corpus}}
+  howpublished = {\url{https://github.com/Miri-Labs/MoMo-Personal-Agent-Benchmark}}
 }
 ```

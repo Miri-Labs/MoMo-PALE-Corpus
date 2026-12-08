@@ -1,0 +1,5 @@
+# Optional industry-standard PII & secret scanners automatically used by scripts/pii_audit.py
+# (Strictly installed and enforced in GitHub Actions PR CI via `--strict-engines presidio,detect-secrets`.)
+presidio-analyzer>=2.2.354
+phonenumbers>=8.13.0
+detect-secrets>=1.5.0

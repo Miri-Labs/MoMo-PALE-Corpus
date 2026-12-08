@@ -1,0 +1,77 @@
+name: Validate Benchmark & Privacy Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  privacy-and-secret-gate:
+    name: Privacy & Secret Gate (Presidio + detect-secrets + Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Presidio, phonenumbers, and detect-secrets
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r requirements-pii.txt
+
+      - name: Install Gitleaks CLI
+        run: |
+          GITLEAKS_VER="8.24.2"
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VER}/gitleaks_${GITLEAKS_VER}_linux_x64.tar.gz" -o /tmp/gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          sudo install -m 0755 /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: Run strict multi-engine PII & secret audit
+        run: |
+          python3 scripts/pii_audit.py \
+            --strict-engines presidio,detect-secrets,gitleaks \
+            lifepacks/momo-personal-agent-dev \
+            scripts \
+            examples \
+            skills \
+            README.md \
+            CONTRIBUTING.md
+
+  pale-lifepack-validation:
+    name: PALE LifePack 1.0 Integrity & Trajectory Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout benchmark repository
+        uses: actions/checkout@v4
+        with:
+          path: benchmark
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Clone and set up pinned PALE-Infra
+        run: |
+          git clone https://github.com/MatrAIx-ai/PALE-Infra.git pale-infra
+          cd pale-infra
+          git checkout fbc31b34920c
+          bash setup.sh
+
+      - name: Run lifepack check and pale-run check --all
+        run: |
+          PALE_INFRA="$PWD/pale-infra" bash benchmark/scripts/validate_all.sh
