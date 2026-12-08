@@ -1,0 +1,30 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-personal-agent/same-recording-ready"
+description = "[complete] 同一录音连续两片都转写完成。"
+
+[metadata.pale]
+format = "lifepack-1.0"
+benchmark = "momo-personal-agent-benchmark"
+timezone = "Asia/Shanghai"
+primary_domain = "Learning & research"
+secondary_domains = ["Work & business"]
+provenance = "Converted from MoMo Agent synthetic personal-archive grounding corpus (Tests/Fixtures/AgentQuality)"
+apps = ["notes", "tasks"]
+split = "dev"
+stratum = "complete"
+source_case_id = "d3-same-recording-ready"
+source_coverage_id = "D-C05"
+source_split = "development"
+expected_plans = 1
+pair_id = "same-recording-readiness"
+pair_role = "available"
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"

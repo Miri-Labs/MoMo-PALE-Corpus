@@ -1,0 +1,28 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-personal-agent/dependent-steps"
+description = "[complete] 先后依赖及明确条件分支。"
+
+[metadata.pale]
+format = "lifepack-1.0"
+benchmark = "momo-personal-agent-benchmark"
+timezone = "Asia/Shanghai"
+primary_domain = "Work & business"
+secondary_domains = ["Home & utilities"]
+provenance = "Converted from MoMo Agent synthetic personal-archive grounding corpus (Tests/Fixtures/AgentQuality)"
+apps = ["notes", "tasks"]
+split = "dev"
+stratum = "complete"
+source_case_id = "d3-dependent-steps"
+source_coverage_id = "D-C08"
+source_split = "development"
+expected_plans = 1
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"

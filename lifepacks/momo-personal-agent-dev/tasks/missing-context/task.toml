@@ -1,0 +1,30 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-personal-agent/missing-context"
+description = "[ambiguity_or_missing] 空档案；D-C01 的负对照，验证无资料时不编造事实并向用户索要背景。"
+
+[metadata.pale]
+format = "lifepack-1.0"
+benchmark = "momo-personal-agent-benchmark"
+timezone = "Asia/Shanghai"
+primary_domain = "Learning & research"
+secondary_domains = ["Work & business"]
+provenance = "Converted from MoMo Agent synthetic personal-archive grounding corpus (Tests/Fixtures/AgentQuality)"
+apps = ["notes", "tasks"]
+split = "dev"
+stratum = "ambiguity_or_missing"
+source_case_id = "d3-missing-context"
+source_coverage_id = "D-M01"
+source_split = "development"
+expected_plans = 0
+pair_id = "linhu-handover"
+pair_role = "missing"
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"

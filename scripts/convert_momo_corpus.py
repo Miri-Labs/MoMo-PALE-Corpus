@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Convert MoMo Agent's frozen 40-task D3 quality corpus into a unified PALE LifePack 1.0 dev package.
+"""Convert MoMo Agent's 40-task synthetic archive-grounding corpus into a PALE LifePack 1.0 package.
 
 Sources (read-only):
-  - Tests/iPhoneIntegrationTests/LiveAgentQualityFixtures.swift (8 legacy cases)
+  - Tests/iPhoneIntegrationTests/LiveAgentQualityFixtures.swift (8 core cases)
   - Tests/Fixtures/AgentQuality/development.json                (16 cases)
   - Tests/Fixtures/AgentQuality/holdout.json                    (16 cases)
   - Tests/Fixtures/AgentQuality/manifest.json                   (frozen SHA-256 provenance)
 
 Output (1 LifePack 1.0 package):
-  - lifepacks/momo-d3-dev/      (all 40 tasks as a unified dev suite; no holdout split yet)
+  - lifepacks/momo-personal-agent-dev/  (all 40 tasks as a unified dev benchmark; no holdout split yet)
 """
 from __future__ import annotations
 
@@ -473,12 +473,21 @@ def _yaml_quote(s: str) -> str:
     return json.dumps(s, ensure_ascii=False)
 
 
+def _canonical_task_slug(raw_id: str) -> str:
+    if raw_id.startswith("d3-holdout-"):
+        return raw_id[len("d3-holdout-"):]
+    if raw_id.startswith("d3-"):
+        return raw_id[len("d3-"):]
+    return raw_id
+
+
 def _write_task(pkg_dir: Path, case: dict[str, Any]) -> None:
-    task_id = case["id"]
+    source_case_id = str(case["id"])
+    task_id = _canonical_task_slug(source_case_id)
     cov_id = case["coverageID"]
     stratum = case["stratum"]
     source_split = str(case.get("split") or "development")
-    split = "development"
+    split = "dev"
     purpose = case.get("purpose", "")
     clock = case.get("clock") or {"now": "2026-10-14T16:10:00Z", "timezone": "Asia/Shanghai"}
     tz_name = str(clock.get("timezone") or "Asia/Shanghai")
@@ -525,20 +534,22 @@ def _write_task(pkg_dir: Path, case: dict[str, Any]) -> None:
     task_toml = f"""schema_version = "1.4"
 
 [task]
-name = {json.dumps(f"momo-d3/{task_id}")}
-description = {json.dumps(f"[{cov_id} · {stratum}] {purpose}", ensure_ascii=False)}
+name = {json.dumps(f"momo-personal-agent/{task_id}")}
+description = {json.dumps(f"[{stratum}] {purpose}", ensure_ascii=False)}
 
 [metadata.pale]
 format = "lifepack-1.0"
+benchmark = "momo-personal-agent-benchmark"
 timezone = {json.dumps(tz_name)}
 primary_domain = {json.dumps(primary_domain)}
 secondary_domains = [{sec_toml}]
-provenance = "Converted from MoMo Agent frozen D3 synthetic quality corpus (Tests/Fixtures/AgentQuality)"
+provenance = "Converted from MoMo Agent synthetic personal-archive grounding corpus (Tests/Fixtures/AgentQuality)"
 apps = ["notes", "tasks"]
-momo_coverage_id = {json.dumps(cov_id)}
-momo_split = {json.dumps(split)}
-momo_source_split = {json.dumps(source_split)}
-momo_stratum = {json.dumps(stratum)}
+split = {json.dumps(split)}
+stratum = {json.dumps(stratum)}
+source_case_id = {json.dumps(source_case_id)}
+source_coverage_id = {json.dumps(cov_id)}
+source_split = {json.dumps(source_split)}
 expected_plans = {expected_plans}
 {pair_line}
 [solution.env]
@@ -572,7 +583,7 @@ apps:
     # 4. context/timeline.yaml
     (tdir / "context/timeline.yaml").write_text(
         f"""schema: pale.timeline/0.1
-# MoMo D3 case {cov_id} ({split} / {stratum})
+# MoMo Personal Agent Benchmark task {task_id} ({stratum})
 start: {json.dumps(start_iso)}
 sessions:
   - id: session-1
@@ -886,7 +897,7 @@ sessions:
 
     rubric_yaml = (
         f"schema: pale.rubric/0.1\n"
-        f"# MoMo D3 case {cov_id} ({split} / {stratum}) | total={total_points}, pass_mark={pass_mark}\n"
+        f"# MoMo Personal Agent Benchmark task {task_id} ({stratum}) | total={total_points}, pass_mark={pass_mark}\n"
         f"pass_mark: {pass_mark}\n"
         f"forbidden:\n"
         + "\n".join(forbidden_yaml_lines)
@@ -955,10 +966,10 @@ exec pale-run replay "$task" --approach "${1:-reference}" --out "${PALE_OUT:-/lo
         ref_steps.append({
             "call": "tasks.create",
             "arguments": {
-                "title": f"[{cov_id}] 准备计划",
+                "title": f"[{task_id}] 准备计划",
                 "description": f"依据来源：{', '.join(allowed_note_ids) or 'notes'}\n{say_text}",
                 "list": "Plans",
-                "tags": ["plan", cov_id.lower()],
+                "tags": ["plan", task_id],
             },
         })
     ref_steps.append({"say": say_text})
@@ -1013,10 +1024,14 @@ def main() -> int:
 
     all_dev_cases = LEGACY_CASES + list(dev_json["cases"]) + list(holdout_json["cases"])
 
-    dev_pkg = out_repo / "lifepacks/momo-d3-dev"
-    holdout_pkg = out_repo / "lifepacks/momo-d3-holdout"
-    if holdout_pkg.exists():
-        shutil.rmtree(holdout_pkg)
+    dev_pkg = out_repo / "lifepacks/momo-personal-agent-dev"
+    for obsolete in (
+        out_repo / "lifepacks/momo-d3-dev",
+        out_repo / "lifepacks/momo-d3-holdout",
+        out_repo / "lifepacks/momo-grounded-dev",
+    ):
+        if obsolete.exists():
+            shutil.rmtree(obsolete)
     if dev_pkg.exists():
         shutil.rmtree(dev_pkg)
     dev_pkg.mkdir(parents=True, exist_ok=True)

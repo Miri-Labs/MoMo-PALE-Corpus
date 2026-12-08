@@ -1,0 +1,28 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-personal-agent/relative-week"
+description = "[complete] 旧录音相对星期不能按请求周再次顺延。"
+
+[metadata.pale]
+format = "lifepack-1.0"
+benchmark = "momo-personal-agent-benchmark"
+timezone = "Asia/Shanghai"
+primary_domain = "Work & business"
+secondary_domains = ["Home & utilities"]
+provenance = "Converted from MoMo Agent synthetic personal-archive grounding corpus (Tests/Fixtures/AgentQuality)"
+apps = ["notes", "tasks"]
+split = "dev"
+stratum = "complete"
+source_case_id = "d3-holdout-relative-week"
+source_coverage_id = "H-C06"
+source_split = "holdout"
+expected_plans = 1
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"

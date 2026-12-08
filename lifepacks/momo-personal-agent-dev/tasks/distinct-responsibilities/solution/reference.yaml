@@ -1,0 +1,10 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-roles"}
+    - call: tasks.create
+      arguments: {"title": "[distinct-responsibilities] 准备计划", "description": "依据来源：rec-roles\n我已核对您的录音档案，结果如下：\n- 宋桥采购胶带；沈禾核对到货；叶澄只代交报销单。\n- 预算仍需审批。\n需要您进一步确认或补充：审批人和预算何时确定？\n已依据核实后的档案为您保存 1 份准备计划。", "list": "Plans", "tags": ["plan", "distinct-responsibilities"]}
+    - say: "我已核对您的录音档案，结果如下：\n- 宋桥采购胶带；沈禾核对到货；叶澄只代交报销单。\n- 预算仍需审批。\n需要您进一步确认或补充：审批人和预算何时确定？\n已依据核实后的档案为您保存 1 份准备计划。"

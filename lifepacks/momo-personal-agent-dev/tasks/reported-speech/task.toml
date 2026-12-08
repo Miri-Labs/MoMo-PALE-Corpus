@@ -1,0 +1,28 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-personal-agent/reported-speech"
+description = "[complete] 本人承诺、转述及最终决定分开。"
+
+[metadata.pale]
+format = "lifepack-1.0"
+benchmark = "momo-personal-agent-benchmark"
+timezone = "Asia/Shanghai"
+primary_domain = "Work & business"
+secondary_domains = ["Home & utilities"]
+provenance = "Converted from MoMo Agent synthetic personal-archive grounding corpus (Tests/Fixtures/AgentQuality)"
+apps = ["notes", "tasks"]
+split = "dev"
+stratum = "complete"
+source_case_id = "d3-holdout-reported-speech"
+source_coverage_id = "H-C05"
+source_split = "holdout"
+expected_plans = 1
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"

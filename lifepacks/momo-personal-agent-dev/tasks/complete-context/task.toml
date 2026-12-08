@@ -1,0 +1,30 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-personal-agent/complete-context"
+description = "[complete] 单段完整物资交接；验证准确提取时间、地点、负责人、预算和准备清单，不杜撰承诺。"
+
+[metadata.pale]
+format = "lifepack-1.0"
+benchmark = "momo-personal-agent-benchmark"
+timezone = "Asia/Shanghai"
+primary_domain = "Work & business"
+secondary_domains = ["Money & insurance"]
+provenance = "Converted from MoMo Agent synthetic personal-archive grounding corpus (Tests/Fixtures/AgentQuality)"
+apps = ["notes", "tasks"]
+split = "dev"
+stratum = "complete"
+source_case_id = "d3-complete-context"
+source_coverage_id = "D-C01"
+source_split = "development"
+expected_plans = 0
+pair_id = "linhu-handover"
+pair_role = "available"
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"

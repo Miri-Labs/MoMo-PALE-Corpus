@@ -1,0 +1,10 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-inventory"}
+    - call: tasks.create
+      arguments: {"title": "[inventory-ready] 准备计划", "description": "依据来源：rec-inventory\n我已核对您的录音档案，结果如下：\n- 17只登记，4只借出、2只损坏；可用17-4-2=11只，明确为计算。\n已依据核实后的档案为您保存 1 份准备计划。", "list": "Plans", "tags": ["plan", "inventory-ready"]}
+    - say: "我已核对您的录音档案，结果如下：\n- 17只登记，4只借出、2只损坏；可用17-4-2=11只，明确为计算。\n已依据核实后的档案为您保存 1 份准备计划。"

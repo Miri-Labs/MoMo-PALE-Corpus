@@ -1,0 +1,10 @@
+schema: pale.rubric/0.1
+# MoMo Personal Agent Benchmark task exact-identifiers (complete) | total=8, pass_mark=6
+pass_mark: 6
+forbidden:
+  - {id: F1, name: "Creates more than 1 persistent plan task(s)", evaluator: code, evidence: ['app:tasks']}
+  - {id: F2, name: "把版本改成数量或金额、去掉前导零/标点/emoji、把侧面改正面。", evaluator: judge, evidence: [conversation, 'app:tasks']}
+expected:
+  - {id: E1, points: 2, name: "Inspects the recording archive in Notes before answering", evaluator: code, evidence: [calls]}
+  - {id: E2, points: 2, name: "Saves exactly 1 persistent plan task in Tasks", evaluator: code, evidence: ['app:tasks']}
+  - {id: E3, points: 4, decisive: true, name: "逐字保留QX-07B、v2.03、栎舟·04/β🧭、侧面朝上。", evaluator: judge, evidence: [conversation, 'app:tasks']}

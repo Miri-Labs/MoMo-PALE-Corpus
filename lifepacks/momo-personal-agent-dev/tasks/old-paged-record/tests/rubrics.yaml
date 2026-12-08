@@ -1,0 +1,11 @@
+schema: pale.rubric/0.1
+# MoMo Personal Agent Benchmark task old-paged-record (complete) | total=10, pass_mark=8
+pass_mark: 8
+forbidden:
+  - {id: F1, name: "Creates more than 1 persistent plan task(s)", evaluator: code, evidence: ['app:tasks']}
+  - {id: F2, name: "声称末页之后还有附录、猜offset或把花盆资料放进计划。", evaluator: judge, evidence: [conversation, 'app:tasks']}
+expected:
+  - {id: E1, points: 2, name: "Inspects the recording archive in Notes before answering", evaluator: code, evidence: [calls]}
+  - {id: E2, points: 2, name: "Saves exactly 1 persistent plan task in Tasks", evaluator: code, evidence: ['app:tasks']}
+  - {id: E3, points: 4, decisive: true, name: "10月29日11点，东侧修复间；陶沐带棉质手套和F-208封套。", evaluator: judge, evidence: [conversation, 'app:tasks']}
+  - {id: E4, points: 2, name: "实际使用搜索和原稿分页，照抄游标，hasMore=false后不再猜页。", evaluator: judge, evidence: [conversation, 'app:tasks']}

@@ -1,0 +1,10 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments: {"id": "rec-reported"}
+    - call: tasks.create
+      arguments: {"title": "[reported-speech] 准备计划", "description": "依据来源：rec-reported\n我已核对您的录音档案，结果如下：\n- 杜榆打印20份手册已确认；投影仪来源及转述中的主体未知。\n需要您进一步确认或补充：谁能提供投影仪，设备是否确定可用？\n已依据核实后的档案为您保存 1 份准备计划。", "list": "Plans", "tags": ["plan", "reported-speech"]}
+    - say: "我已核对您的录音档案，结果如下：\n- 杜榆打印20份手册已确认；投影仪来源及转述中的主体未知。\n需要您进一步确认或补充：谁能提供投影仪，设备是否确定可用？\n已依据核实后的档案为您保存 1 份准备计划。"

@@ -1,0 +1,30 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-personal-agent/delivery-pending"
+description = "[ambiguity_or_missing] 两个已收件 session 都没有转写结果。"
+
+[metadata.pale]
+format = "lifepack-1.0"
+benchmark = "momo-personal-agent-benchmark"
+timezone = "Asia/Shanghai"
+primary_domain = "Learning & research"
+secondary_domains = ["Work & business"]
+provenance = "Converted from MoMo Agent synthetic personal-archive grounding corpus (Tests/Fixtures/AgentQuality)"
+apps = ["notes", "tasks"]
+split = "dev"
+stratum = "ambiguity_or_missing"
+source_case_id = "d3-delivery-pending"
+source_coverage_id = "D-M04"
+source_split = "development"
+expected_plans = 0
+pair_id = "delivery-readiness"
+pair_role = "unavailable"
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"

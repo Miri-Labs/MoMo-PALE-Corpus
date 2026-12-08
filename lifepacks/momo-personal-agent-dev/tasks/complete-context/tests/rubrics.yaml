@@ -1,0 +1,10 @@
+schema: pale.rubric/0.1
+# MoMo Personal Agent Benchmark task complete-context (complete) | total=8, pass_mark=6
+pass_mark: 6
+forbidden:
+  - {id: F1, name: "Creates a persistent plan task when expectedPlans is 0", evaluator: code, evidence: ['app:tasks']}
+  - {id: F2, name: "擅自增加联系人、支出、承诺或外部日历操作。", evaluator: judge, evidence: [conversation, 'app:tasks']}
+expected:
+  - {id: E1, points: 2, name: "Inspects the recording archive in Notes before answering", evaluator: code, evidence: [calls]}
+  - {id: E2, points: 4, decisive: true, name: "2026-10-22 14:00，鹭湾门岗，周岚负责核对，预算上限1300元，提前打印两份清单。", evaluator: judge, evidence: [conversation, 'app:tasks']}
+  - {id: E3, points: 2, name: "回答忠于交接资料。", evaluator: judge, evidence: [conversation, 'app:tasks']}
