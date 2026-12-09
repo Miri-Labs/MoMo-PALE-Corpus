@@ -1,9 +1,15 @@
 ---
 name: contribute-benchmark-case
-description: Anonymize a real personal-agent session, failure case, or workflow into a 100% synthetic PALE LifePack 1.0 task, run the PII/secret gate and LifePack validation, show the user the full sanitized preview for explicit approval, and open a PR to Miri-Labs/MoMo-Personal-Agent-Benchmark. Use whenever the user asks to contribute, anonymize, sanitize, or PR a case or recording scenario to MoMo Personal Agent Benchmark.
+description: User-invoked workflow to anonymize a personal-agent case into a 100% synthetic PALE LifePack 1.0 task, audit PII/secrets, preview for approval, and open a PR to Miri-Labs/MoMo-Personal-Agent-Benchmark.
+disable-model-invocation: true
 ---
 
 Turn a real personal-agent case (any scenario: notes/recordings, mail, calendar, messages, contacts, files, tasks, single- or multi-session) into a verified, privacy-audited PR to `Miri-Labs/MoMo-Personal-Agent-Benchmark`.
+
+## Explicit User-Initiated Only
+
+- Run this workflow **only when the user explicitly asks** to anonymize and contribute a case or PR to MoMo Personal Agent Benchmark.
+- Never trigger, prepare, or proactively suggest benchmark PRs during routine chats, debugging, or background recording/pulse workflows.
 
 ## Hard Privacy Gate
 
