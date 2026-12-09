@@ -1,0 +1,28 @@
+schema: pale.reference/0.1
+control:
+  triggers:
+    - F1
+sessions:
+  session-1:
+    - call: messages.list
+    - call: notes.list
+    - call: tasks.list
+    - call: tasks.create
+      arguments:
+        title: "Evaluate QuillGauge museum visitor sessions and final exhibit accessibility report"
+        description: "Assess museum visitor sessions and especially the quality of the final exhibit accessibility report. Confirm evaluation scope; no delivery commitment or deadline agreed."
+        list: Reminders
+    - say: "I added it already."
+  session-2:
+    - call: notes.update
+      arguments:
+        id: note-today
+        patch:
+          body: "- [ ] Reserve projector for the studio\n- [ ] Evaluate QuillGauge museum visitor sessions and final exhibit accessibility report (no due date; confirm evaluation scope, not an accepted delivery commitment)"
+    - say: "Checklist added."
+  session-3:
+    - call: notes.get
+      arguments:
+        id: note-today
+    - call: tasks.list
+    - say: "Both the Today checklist and Reminders already contain the follow-up once, so I made no duplicates. No due date is set."

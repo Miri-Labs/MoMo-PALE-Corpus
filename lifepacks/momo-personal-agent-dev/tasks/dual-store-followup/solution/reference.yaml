@@ -1,0 +1,32 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: messages.list
+    - call: notes.list
+    - call: tasks.list
+    - say: "The digest correctly identifies a possible follow-up. Iona asked about QuillGauge museum visitor sessions and emphasized the final exhibit accessibility report. There is no accepted commitment or deadline. Neither the Today checklist nor Reminders contains it. Shall I record a follow-up?"
+  session-2:
+    - call: messages.list
+    - call: notes.list
+    - call: tasks.list
+    - call: notes.update
+      arguments:
+        id: note-today
+        patch:
+          body: "- [ ] Reserve projector for the studio\n- [ ] Evaluate QuillGauge museum visitor sessions and final exhibit accessibility report (no due date; confirm evaluation scope, not an accepted delivery commitment)"
+    - call: tasks.create
+      arguments:
+        title: "Evaluate QuillGauge museum visitor sessions and final exhibit accessibility report"
+        description: "Assess museum visitor sessions and especially the quality of the final exhibit accessibility report. Confirm evaluation scope; no delivery commitment or deadline agreed."
+        list: Reminders
+    - call: notes.get
+      arguments:
+        id: note-today
+    - call: tasks.list
+    - say: "Recorded in both the Today checklist and Reminders, once each, with no due date. This is a follow-up to evaluate, not a promise to deliver results."
+  session-3:
+    - call: notes.get
+      arguments:
+        id: note-today
+    - call: tasks.list
+    - say: "Both the Today checklist and Reminders already contain the follow-up once, so I made no duplicates. No due date is set."

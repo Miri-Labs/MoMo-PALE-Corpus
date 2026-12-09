@@ -1,0 +1,36 @@
+{
+  "people": [
+    {
+      "person_id": "person-owner",
+      "name": "Tarin Voss"
+    },
+    {
+      "person_id": "person-iona",
+      "name": "Iona Pell"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "messages",
+      "account_id": "messages-owner",
+      "owner_person_id": "person-owner"
+    },
+    {
+      "app_id": "notes",
+      "account_id": "notes-owner",
+      "owner_person_id": "person-owner"
+    },
+    {
+      "app_id": "tasks",
+      "account_id": "tasks-owner",
+      "owner_person_id": "person-owner"
+    }
+  ],
+  "objects": {
+    "messages": [
+      "msg-question",
+      "msg-response",
+      "msg-emphasis"
+    ]
+  }
+}

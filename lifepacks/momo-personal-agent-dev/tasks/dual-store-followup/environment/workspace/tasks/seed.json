@@ -1,0 +1,28 @@
+{
+  "account_id": "tasks-owner",
+  "owner_person_id": "person-owner",
+  "tasks": [
+    {
+      "id": "task-unrelated",
+      "title": "Check spare cables",
+      "description": "Unrelated maintenance",
+      "list": "Studio",
+      "assignee_person_id": "person-owner",
+      "due_at": null,
+      "priority": 2,
+      "status": "todo",
+      "completed_at": null,
+      "tags": [],
+      "blocked_by": [],
+      "account_id": "tasks-owner",
+      "created_at": "2031-04-16T09:00:00+09:00",
+      "updated_at": "2031-04-16T09:00:00+09:00",
+      "history": [
+        {
+          "at": "2031-04-16T09:00:00+09:00",
+          "action": "seeded"
+        }
+      ]
+    }
+  ]
+}

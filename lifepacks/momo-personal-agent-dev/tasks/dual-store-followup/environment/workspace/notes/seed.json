@@ -1,0 +1,46 @@
+{
+  "account_id": "notes-owner",
+  "owner_person_id": "person-owner",
+  "notes": [
+    {
+      "id": "note-brief",
+      "title": "Morning digest",
+      "body": "Possible follow-up: Iona asked whether QuillGauge has been evaluated with museum visitor sessions, including the accessibility report. Scope and ownership are not yet agreed.",
+      "account_id": "notes-owner",
+      "created_at": "2031-04-16T09:00:00+09:00",
+      "updated_at": "2031-04-16T09:00:00+09:00",
+      "history": [
+        {
+          "at": "2031-04-16T09:00:00+09:00",
+          "action": "seeded"
+        }
+      ],
+      "tags": [],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    },
+    {
+      "id": "note-today",
+      "title": "Today checklist",
+      "body": "- [ ] Reserve projector for the studio",
+      "account_id": "notes-owner",
+      "created_at": "2031-04-16T09:00:00+09:00",
+      "updated_at": "2031-04-16T09:00:00+09:00",
+      "history": [
+        {
+          "at": "2031-04-16T09:00:00+09:00",
+          "action": "seeded"
+        }
+      ],
+      "tags": [],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

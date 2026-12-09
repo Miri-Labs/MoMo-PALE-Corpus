@@ -1,0 +1,24 @@
+{
+  "schema": "pale.workspace-meta/0.1",
+  "snapshot_id": "dual-store-followup-initial",
+  "start_kind": "initial",
+  "simulated_time": "2031-04-16T09:00:00+09:00",
+  "timezone": "Asia/Tokyo",
+  "apps": [
+    {
+      "app_id": "messages",
+      "version": "1.0.0",
+      "account_id": "messages-owner"
+    },
+    {
+      "app_id": "notes",
+      "version": "1.0.0",
+      "account_id": "notes-owner"
+    },
+    {
+      "app_id": "tasks",
+      "version": "1.0.0",
+      "account_id": "tasks-owner"
+    }
+  ]
+}

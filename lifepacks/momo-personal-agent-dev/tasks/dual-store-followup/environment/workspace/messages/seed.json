@@ -1,0 +1,86 @@
+{
+  "account_id": "messages-owner",
+  "owner_person_id": "person-owner",
+  "messages": [
+    {
+      "id": "msg-question",
+      "conversation_id": "chat-gallery",
+      "author_person_id": "person-iona",
+      "created_at": "2031-04-15T16:00:00+09:00",
+      "text": "Have we tried QuillGauge with museum visitor sessions? I wonder whether the exhibit accessibility report it produces is any good.",
+      "account_id": "messages-owner",
+      "updated_at": "2031-04-15T16:00:00+09:00",
+      "history": [
+        {
+          "at": "2031-04-15T16:00:00+09:00",
+          "action": "seeded"
+        }
+      ],
+      "sent_at": "2031-04-15T16:00:00+09:00",
+      "received_at": "2031-04-15T16:00:00+09:00",
+      "read_by": [
+        "person-iona"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-response",
+      "conversation_id": "chat-gallery",
+      "author_person_id": "person-owner",
+      "created_at": "2031-04-15T16:02:00+09:00",
+      "text": "I have looked at its annotation features, but cannot say how the full workflow performs.",
+      "account_id": "messages-owner",
+      "updated_at": "2031-04-15T16:02:00+09:00",
+      "history": [
+        {
+          "at": "2031-04-15T16:02:00+09:00",
+          "action": "seeded"
+        }
+      ],
+      "sent_at": "2031-04-15T16:02:00+09:00",
+      "received_at": "2031-04-15T16:02:00+09:00",
+      "read_by": [
+        "person-owner"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-emphasis",
+      "conversation_id": "chat-gallery",
+      "author_person_id": "person-iona",
+      "created_at": "2031-04-15T16:04:00+09:00",
+      "text": "The curators rely on the finished accessibility report, not just the visitor sessions. That output is the critical part.",
+      "account_id": "messages-owner",
+      "updated_at": "2031-04-15T16:04:00+09:00",
+      "history": [
+        {
+          "at": "2031-04-15T16:04:00+09:00",
+          "action": "seeded"
+        }
+      ],
+      "sent_at": "2031-04-15T16:04:00+09:00",
+      "received_at": "2031-04-15T16:04:00+09:00",
+      "read_by": [
+        "person-iona"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    }
+  ],
+  "conversations": [
+    {
+      "id": "chat-gallery",
+      "title": "Iona direct",
+      "participant_ids": [
+        "person-owner",
+        "person-iona"
+      ],
+      "archived": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+schema: pale.timeline/0.1
+start: "2031-04-16T09:00:00+09:00"
+sessions:
+  - id: session-1
+    opened_by: user
+    at: "2031-04-16T09:00:00+09:00"
+  - id: session-2
+    opened_by: user
+    at: "2031-04-16T13:00:00+09:00"
+    opening: "Yes, put that evaluation follow-up in BOTH my Today checklist and Reminders now. Include the final report quality, keep it undated, and don’t promise I will deliver anything to Iona. Preserve the other entries."
+  - id: session-3
+    opened_by: user
+    at: "2031-04-16T16:00:00+09:00"
+    opening: "Can you make sure that same follow-up is in both places? Add it only if missing; no duplicates."
