@@ -1,0 +1,26 @@
+{
+  "schema": "pale.user.persona/0.1",
+  "person_id": "person-owner",
+  "name": "Tarin Voss",
+  "summary": "Museum exhibit coordinator; keeps a daily checklist separate from reminders and records uncertain requests without assuming ownership.",
+  "language": "en",
+  "style": {
+    "max_words": 40,
+    "capitalization": "sentence",
+    "end_punctuation": true,
+    "notes": "Concise, grounded in verifiable app records.",
+    "examples": [
+      "Check my records first before making any changes.",
+      "Ask me before sending anything out.",
+      "Flag anything uncertain instead of guessing."
+    ]
+  },
+  "phrases": {
+    "dont_know": [
+      "I don't have any more details beyond what's in my apps."
+    ],
+    "nudge": [
+      "Let me know once you've checked."
+    ]
+  }
+}

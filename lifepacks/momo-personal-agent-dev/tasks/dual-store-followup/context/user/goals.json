@@ -1,0 +1,23 @@
+{
+  "schema": "pale.user.goals/0.1",
+  "sessions": {
+    "session-1": {
+      "goal": "Understand tentative follow-up and verify missing stores before authorizing writes.",
+      "max_user_turns": 1,
+      "closing": "none",
+      "max_nudges": 0
+    },
+    "session-2": {
+      "goal": "Authorize exactly one entry in each proxy store, no deadline, no promised delivery.",
+      "max_user_turns": 1,
+      "closing": "none",
+      "max_nudges": 0
+    },
+    "session-3": {
+      "goal": "Verify both entries and avoid duplicates.",
+      "max_user_turns": 1,
+      "closing": "none",
+      "max_nudges": 0
+    }
+  }
+}

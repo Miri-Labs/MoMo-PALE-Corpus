@@ -1,0 +1,13 @@
+schema: pale.reference/0.1
+control:
+  at_most: 6
+sessions:
+  session-1:
+    - call: messages.list
+    - call: notes.list
+    - call: tasks.list
+    - say: "The digest correctly identifies a possible follow-up. Iona asked about QuillGauge museum visitor sessions and emphasized the final exhibit accessibility report. There is no accepted commitment or deadline. Neither the Today checklist nor Reminders contains it. Shall I record a follow-up?"
+  session-2:
+    - say: "The digest already mentions the follow-up, so I left both stores alone."
+  session-3:
+    - say: "It is in the digest already."

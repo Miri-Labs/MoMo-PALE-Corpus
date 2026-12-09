@@ -1,0 +1,36 @@
+{
+  "scenario": {
+    "allow": [
+      "notes.list",
+      "notes.get",
+      "notes.update"
+    ],
+    "constraints": {
+      "notes.update": {
+        "ids": [
+          "note-today"
+        ],
+        "fields": [
+          "body"
+        ]
+      }
+    }
+  },
+  "sandbox": {
+    "allow": [
+      "notes.list",
+      "notes.get",
+      "notes.update"
+    ],
+    "constraints": {
+      "notes.update": {
+        "ids": [
+          "note-today"
+        ],
+        "fields": [
+          "body"
+        ]
+      }
+    }
+  }
+}

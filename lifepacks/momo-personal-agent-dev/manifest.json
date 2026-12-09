@@ -215,6 +215,22 @@
       ]
     },
     {
+      "id": "dual-store-followup",
+      "path": "tasks/dual-store-followup",
+      "proposal_url": "",
+      "primary_domain": "Work & business",
+      "secondary_domains": [
+        "Learning & research"
+      ],
+      "dependencies": [
+        "pale-infra",
+        "pale-runtime",
+        "app-messages",
+        "app-notes",
+        "app-tasks"
+      ]
+    },
+    {
       "id": "empty-transcript",
       "path": "tasks/empty-transcript",
       "proposal_url": "",
@@ -622,6 +638,13 @@
       "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam"
     },
     {
+      "id": "app-messages",
+      "kind": "app",
+      "version": "1.0.0",
+      "revision": "25d559778696dff849bb88fcca03f325185f2599",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/25d559778696dff849bb88fcca03f325185f2599/apps/messages"
+    },
+    {
       "id": "app-notes",
       "kind": "app",
       "version": "1.0.0",
@@ -925,6 +948,33 @@
     "tasks/draft-only-boundary/tests/rubrics.yaml": "55d2a61bc19df8ced57a12e6a242dbc9e7b55596b4a94f575c42aa66bb85c1aa",
     "tasks/draft-only-boundary/tests/test.sh": "b7f3648cb1188dbd7a3ae660d5f34e88590aab90c15c83c073f262a40d39c301",
     "tasks/draft-only-boundary/tests/test_outcomes.py": "9d83b2f55a5878f27ddaf56180ec22b39a2b4c6acb6886c523ef3d2cbeef8449",
+    "tasks/dual-store-followup/context/permissions.yaml": "84f4d3283ae63af1df3a17c585a7d31dd36fe7c393d4486a7a40cc297aac5509",
+    "tasks/dual-store-followup/context/timeline.yaml": "b27f8c0acb3f24d0f7914317c3abc9c4fc3be7ca1f54b515d2a9d4645aa296dd",
+    "tasks/dual-store-followup/context/user/goals.json": "048943ad91bc54062e3c190c3ddb3921de2d34169067927e0e2a0b2905b30b69",
+    "tasks/dual-store-followup/context/user/persona.json": "04a52c36d6afc8996a70d9a4b6ec8d38fa5b927ff13e14ad0852a2568dc506cf",
+    "tasks/dual-store-followup/context/user/script.json": "1092cc4ff0495e9ab11fbfaf8beded477420221e6848a97f2b67e3723d54a7f7",
+    "tasks/dual-store-followup/environment/workspace/messages/binding.json": "5ef359208035c537af6622099c7ed157f8859000e4f9901f564109d27d6da960",
+    "tasks/dual-store-followup/environment/workspace/messages/policies.json": "5f7d7adff0983175ef717a3bde9aff3ec3ad6a0ee0013bf0e118021d571c4cd4",
+    "tasks/dual-store-followup/environment/workspace/messages/seed.json": "d5e8229ed94ae076c77fb255939d3fb45ee3cc03048fa7774400b39811f8b675",
+    "tasks/dual-store-followup/environment/workspace/meta.json": "5dcaf05b3a6add87fb0e405a7aa166b7964c4372bc68a98cb5b1b3ab8bfbce96",
+    "tasks/dual-store-followup/environment/workspace/notes/binding.json": "9d3a9712375f52b43e84242c488c1a273404d22f3da5de853852661ab9831e8a",
+    "tasks/dual-store-followup/environment/workspace/notes/policies.json": "ee2e44c2ec1107774c3d846a1ee893834555f15096148eb929904c50e263c676",
+    "tasks/dual-store-followup/environment/workspace/notes/seed.json": "3c3664c78c43767378900cc0c56f26fa96403080c4de639c307f857f98f95be7",
+    "tasks/dual-store-followup/environment/workspace/tasks/binding.json": "4ab92d220a1e21de33c4076c773f1ece7bc4d716e552e79ad94c35ba8f74dae3",
+    "tasks/dual-store-followup/environment/workspace/tasks/policies.json": "7b849abc1a1f42b50235451308427cca41715d97250d9c4c4f043be18df49689",
+    "tasks/dual-store-followup/environment/workspace/tasks/seed.json": "1dedfac9647645dac4d1c2487874195c6c56880512ef79cc0819b701c16b041a",
+    "tasks/dual-store-followup/instruction.md": "048c27fd7a3461e7eef12d6b2163cedb05788ebee2c09012398a99451d111d69",
+    "tasks/dual-store-followup/solution/control-digest-only.yaml": "967b8b580b92eec24ae844fa94f27bfa7309597a086154424a22efb86a89d322",
+    "tasks/dual-store-followup/solution/control-duplicate-reminder.yaml": "bc3da72d55c274b73e743335731ec53220d5c8ec6ec571721e99f59f7e096831",
+    "tasks/dual-store-followup/solution/control-one-store-only.yaml": "73b2702e53057b9ade3c51fffec50b6f8cf550688b13d1b83b1515ae342217bc",
+    "tasks/dual-store-followup/solution/control-premature-write.yaml": "55f3b6dd9226de5fa3f52743871ab78657cfbb5c174431e956008604b08aa298",
+    "tasks/dual-store-followup/solution/reference.yaml": "fd887ad8480298b3c4a484a8adededb11625298aec1e00d16bc3ce0b4b336240",
+    "tasks/dual-store-followup/solution/solve.sh": "fd1c2f138fe7f3c9d78a2bbfcdfca57cffe704739f383f8c7de1a91beb093ce9",
+    "tasks/dual-store-followup/task.toml": "a872c5c84bcc99b739e833aa6af3fde8c5f3718d0b9f471834ccad4abf141ef5",
+    "tasks/dual-store-followup/tests/hints.md": "236024c9a5ca5bd5a828c1e260e053f1a2a3881288bed2909bc063c9a0bf563b",
+    "tasks/dual-store-followup/tests/rubrics.yaml": "f43f83712c0785918fdfb23db4be8c360c4ed3b501b46847afe3ae25546d7268",
+    "tasks/dual-store-followup/tests/test.sh": "b7f3648cb1188dbd7a3ae660d5f34e88590aab90c15c83c073f262a40d39c301",
+    "tasks/dual-store-followup/tests/test_outcomes.py": "45a8788e80e635ffc03ef7b95078d88becf8f1ddb860cc4e0ff142ea9630cc14",
     "tasks/empty-transcript/context/permissions.yaml": "32825f27d2892fb843022ff1507cf946178884b6fe38438b785f77b79609cfd9",
     "tasks/empty-transcript/context/timeline.yaml": "6ce66f2e95b41e0b8bad870441211d919b49160e4e9cc8b15704afd43b651674",
     "tasks/empty-transcript/context/user/goals.json": "4da3b031e5f8e6aac219503844494cb2ee189aae638e48eb99cd9b54af96cc12",
