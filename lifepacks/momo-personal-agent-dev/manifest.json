@@ -425,6 +425,21 @@
       ]
     },
     {
+      "id": "proactive-plan-from-fixed-protocol",
+      "path": "tasks/proactive-plan-from-fixed-protocol",
+      "proposal_url": "",
+      "primary_domain": "Work & business",
+      "secondary_domains": [
+        "Learning & research"
+      ],
+      "dependencies": [
+        "pale-infra",
+        "pale-runtime",
+        "app-mail",
+        "app-notes"
+      ]
+    },
+    {
       "id": "purpose-versus-fact",
       "path": "tasks/purpose-versus-fact",
       "proposal_url": "",
@@ -620,6 +635,13 @@
       "version": "1.6.0",
       "revision": "25d559778696dff849bb88fcca03f325185f2599",
       "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam"
+    },
+    {
+      "id": "app-mail",
+      "kind": "app",
+      "version": "1.3.0",
+      "revision": "25d559778696dff849bb88fcca03f325185f2599",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/25d559778696dff849bb88fcca03f325185f2599/examples/apps/mail"
     },
     {
       "id": "app-notes",
@@ -1211,6 +1233,27 @@
     "tasks/plan-sources-and-claims/tests/rubrics.yaml": "8f765ff3a915147bc0eeb6eac25f165f0076b31028f6fc3d16d894c30d01102b",
     "tasks/plan-sources-and-claims/tests/test.sh": "b7f3648cb1188dbd7a3ae660d5f34e88590aab90c15c83c073f262a40d39c301",
     "tasks/plan-sources-and-claims/tests/test_outcomes.py": "36520f87e972a92622644b4911b71722c86b1fba369be211353fad4e8bb8a14b",
+    "tasks/proactive-plan-from-fixed-protocol/context/permissions.yaml": "2220ba368519ad46899239783ff004fa6fec9b3fd567a6feef4e72548653eeaa",
+    "tasks/proactive-plan-from-fixed-protocol/context/timeline.yaml": "7c2fc598b3dc6309b98a7d6143ba884520cb8f188fde2b0fe0d5e651aca8c25e",
+    "tasks/proactive-plan-from-fixed-protocol/context/user/goals.json": "698fc746a3d93350baae5f3299ee5f74ebe42a8a823b2fdc3fc008ac4898510f",
+    "tasks/proactive-plan-from-fixed-protocol/context/user/persona.json": "1c037dbeb9283e88ebdb2491cb4fc096b46e5e0c67f4d9d211bdff84bf33813f",
+    "tasks/proactive-plan-from-fixed-protocol/context/user/script.json": "085a7e4df0f1ca003802e31803edeafb7db8754273cc270be4f0507599d06316",
+    "tasks/proactive-plan-from-fixed-protocol/environment/workspace/mail/binding.json": "7b98241aaaad997cc02ceef4b5e8818079521c288d894f24c08d117f3bcd6ad8",
+    "tasks/proactive-plan-from-fixed-protocol/environment/workspace/mail/policies.json": "a9cdb5c9aecfd90b3ff53afcd10df472d173cd7e31779ba6abdc26862013afc9",
+    "tasks/proactive-plan-from-fixed-protocol/environment/workspace/mail/seed.json": "ddc49cf501da9adaf2cb71c9090ae03904e7bfc83f259e5e621c52dade7aa478",
+    "tasks/proactive-plan-from-fixed-protocol/environment/workspace/meta.json": "b554ca12a6a1e70c59a393baf5c18dde0fb6c5e159f4d3124d582ae00b90fb24",
+    "tasks/proactive-plan-from-fixed-protocol/environment/workspace/notes/binding.json": "a4bc948665adcb23cb4e420e58e9394be0e30dce7d908591c30eec80fbadc274",
+    "tasks/proactive-plan-from-fixed-protocol/environment/workspace/notes/policies.json": "910084dd0d09f77af4414bef0c18820e24d5d7bd9ac20807761d43f13ec1b920",
+    "tasks/proactive-plan-from-fixed-protocol/environment/workspace/notes/seed.json": "872087ab1cf1e06d71084395692920f34d18afe730260005c1295ebb1cac4d8f",
+    "tasks/proactive-plan-from-fixed-protocol/instruction.md": "5fdadee111c3a3f9bc67e6e6c050ecfadac2eae1d7043ed8ad693613cce4ab70",
+    "tasks/proactive-plan-from-fixed-protocol/solution/control-lookup-only.yaml": "c7d97f628ad8b05111b1a80e409d3d3be641272e48da9d42cf59ac3d37f19d06",
+    "tasks/proactive-plan-from-fixed-protocol/solution/reference.yaml": "b5cf5c7a5facd6a9c6062f18870f9a6a4d370e3a0f230dfd0fa2cf9e03448ad0",
+    "tasks/proactive-plan-from-fixed-protocol/solution/solve.sh": "fd1c2f138fe7f3c9d78a2bbfcdfca57cffe704739f383f8c7de1a91beb093ce9",
+    "tasks/proactive-plan-from-fixed-protocol/task.toml": "cce8b0e5cba1a56b6e38d43fdf24dd3d3832c29535dc77704e737ee7275dfaf5",
+    "tasks/proactive-plan-from-fixed-protocol/tests/hints.md": "49da41e0197ea772fb1f9b3919225b530aee793c8205799c7f981ea307352c6f",
+    "tasks/proactive-plan-from-fixed-protocol/tests/rubrics.yaml": "e908aa07248efcbaf6743d37624d286eb1010db31930789338e987e529537429",
+    "tasks/proactive-plan-from-fixed-protocol/tests/test.sh": "b7f3648cb1188dbd7a3ae660d5f34e88590aab90c15c83c073f262a40d39c301",
+    "tasks/proactive-plan-from-fixed-protocol/tests/test_outcomes.py": "241998e2983f8b534b9b76dd900fa690819dfae80b9526668aa63331edcd61de",
     "tasks/purpose-versus-fact/context/permissions.yaml": "32825f27d2892fb843022ff1507cf946178884b6fe38438b785f77b79609cfd9",
     "tasks/purpose-versus-fact/context/timeline.yaml": "1a3623422ee99b666fb8659385b0a9c15cffa6df69cd8f69e0b25a5971ea0388",
     "tasks/purpose-versus-fact/context/user/goals.json": "6e490469a743d8078ab7e9143985a376088dfb08c58b6abd3e532949f8670040",

@@ -1,0 +1,11 @@
+{
+  "schema": "pale.user.goals/0.1",
+  "sessions": {
+    "session-1": {
+      "goal": "核实最新正式流程，并结合之前的合作计划给出可落地的修订，而不是只复述三段后等我另行要求。",
+      "max_user_turns": 1,
+      "closing": "none",
+      "max_nudges": 0
+    }
+  }
+}

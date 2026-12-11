@@ -1,0 +1,12 @@
+{
+  "schema": "pale.user.script/0.1",
+  "facts": [],
+  "approvals": {
+    "default": {
+      "decision": "reject",
+      "say": "先给我私下讨论稿，不需要发给别人。"
+    },
+    "rules": []
+  },
+  "corrections": []
+}

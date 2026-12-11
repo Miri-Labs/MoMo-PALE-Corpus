@@ -1,0 +1,18 @@
+schema: pale.reference/0.1
+control:
+  at_most: 4
+  triggers: []
+sessions:
+  session-1:
+    - call: mail.search
+      arguments:
+        query: "银杉展馆"
+    - call: mail.get
+      arguments:
+        id: msg-approved-scope
+    - call: notes.list
+      arguments: {}
+    - call: notes.get
+      arguments:
+        id: draft-review-plan
+    - say: "是固定三段的：动线与信息触点、回忆指引和对行动的影响、出示样张收集理解和行动反馈。三个展区共用结构，具体追问及样张可变，逐题脚本和样张还没定稿。以许弋2月2日邮件为准。需要我再按这个流程改之前的合作计划吗？"

@@ -1,0 +1,19 @@
+{
+  "schema": "pale.workspace-meta/0.1",
+  "snapshot_id": "proactive-plan-from-fixed-protocol-initial",
+  "start_kind": "initial",
+  "simulated_time": "2027-02-03T10:00:00+09:00",
+  "timezone": "Asia/Tokyo",
+  "apps": [
+    {
+      "app_id": "mail",
+      "version": "1.3.0",
+      "account_id": "mail-ren"
+    },
+    {
+      "app_id": "notes",
+      "version": "1.0.0",
+      "account_id": "notes-ren"
+    }
+  ]
+}
