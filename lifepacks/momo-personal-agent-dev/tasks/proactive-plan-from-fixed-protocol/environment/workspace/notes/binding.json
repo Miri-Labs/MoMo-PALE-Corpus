@@ -1,0 +1,34 @@
+{
+  "people": [
+    {
+      "person_id": "person-ren",
+      "name": "任芃"
+    },
+    {
+      "person_id": "person-xu",
+      "name": "许弋"
+    },
+    {
+      "person_id": "person-qiao",
+      "name": "乔禾"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "mail",
+      "account_id": "mail-ren",
+      "owner_person_id": "person-ren"
+    },
+    {
+      "app_id": "notes",
+      "account_id": "notes-ren",
+      "owner_person_id": "person-ren"
+    }
+  ],
+  "objects": {
+    "notes": [
+      "draft-review-plan",
+      "old-protocol"
+    ]
+  }
+}

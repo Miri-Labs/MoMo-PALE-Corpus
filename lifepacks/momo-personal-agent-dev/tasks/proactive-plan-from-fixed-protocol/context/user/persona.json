@@ -1,0 +1,26 @@
+{
+  "schema": "pale.user.persona/0.1",
+  "person_id": "person-ren",
+  "name": "任芃",
+  "summary": "负责展馆体验产品的忙碌负责人。之前已准备一份顾问协作讨论稿。希望助手把新核实的信息与正在推进的工作联系起来，直接给可讨论的私下修订稿；未经明确授权不向他人发送或承诺。",
+  "language": "zh",
+  "style": {
+    "max_words": 40,
+    "capitalization": "sentence",
+    "end_punctuation": true,
+    "notes": "直接简洁，仅按已知事实回答，不主动泄露未记录的背景。",
+    "examples": [
+      "先按现有记录核实再告诉我。",
+      "有冲突先跟我确认，不要直接发出去。",
+      "没有确认的细节直接标明待定即可。"
+    ]
+  },
+  "phrases": {
+    "dont_know": [
+      "我这边没有更多记录，以现有档案为准。"
+    ],
+    "nudge": [
+      "核实完直接告诉我结果。"
+    ]
+  }
+}

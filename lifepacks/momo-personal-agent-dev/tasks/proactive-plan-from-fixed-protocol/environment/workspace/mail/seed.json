@@ -1,0 +1,37 @@
+{
+  "account_id": "mail-ren",
+  "owner_person_id": "person-ren",
+  "address": "ren@example.com",
+  "messages": [
+    {
+      "id": "msg-approved-scope",
+      "thread_id": "visitor-scope",
+      "from": "xu@example.test",
+      "to": [
+        "ren@example.com"
+      ],
+      "subject": "银杉展馆试点｜最新确认的三段流程",
+      "body": "三段顺序固定：1. 回溯最近一次入馆到离馆的动线和信息接触（购票、导览牌、志愿者）；2. 回忆一个最记得的指引，追问是哪里有效或令人困惑、对行动有何影响；3. 展示新版指引样张，先收集自发理解，再问下一步会怎么走、哪里还会犹豫。常设展、临展、亲子展共用这三段；不同展区的样张及具体追问可以变化。本邮件只确认流程结构，正式逐题脚本和样张还没定稿。计划讨论安排仍待双方确定。",
+      "received_at": "2027-02-02T16:20:00+09:00",
+      "read": false,
+      "account_id": "mail-ren",
+      "folder": "inbox",
+      "attachments": []
+    },
+    {
+      "id": "msg-unrelated",
+      "thread_id": "lights",
+      "from": "xu@example.test",
+      "to": [
+        "ren@example.com"
+      ],
+      "subject": "展灯保养",
+      "body": "下月有展灯例行维护，与体验研究无关。",
+      "received_at": "2027-02-03T08:00:00+09:00",
+      "account_id": "mail-ren",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    }
+  ]
+}

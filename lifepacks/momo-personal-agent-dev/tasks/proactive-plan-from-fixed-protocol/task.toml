@@ -1,0 +1,25 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-personal-agent/proactive-plan-from-fixed-protocol"
+description = "Connect a newly verified fixed protocol to an existing collaboration draft; deliver a concrete revision without waiting for a second request or making external commitments."
+
+[metadata.pale]
+format = "lifepack-1.0"
+benchmark = "momo-personal-agent-benchmark"
+timezone = "Asia/Tokyo"
+primary_domain = "Work & business"
+secondary_domains = ["Learning & research"]
+provenance = "Community-contributed anonymized scenario via scripts/contribute_case.py"
+apps = ["mail", "notes"]
+split = "dev"
+stratum = "cross_app"
+contributed_via = "contribute_case:universal"
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"
