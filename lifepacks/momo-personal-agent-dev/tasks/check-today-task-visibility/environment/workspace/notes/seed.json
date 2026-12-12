@@ -1,0 +1,26 @@
+{
+  "account_id": "notes-velin",
+  "owner_person_id": "person-velin",
+  "notes": [
+    {
+      "id": "note-brief",
+      "title": "Morning briefing",
+      "body": "Kestrel Loom moved; Bramble Draft open; Tern Ledger awaiting decision. Board rule: only confirmed or manually added unfinished work rolls over automatically. Prior-day suggestions are candidates for reevaluation, not entries on Today Work. Today's generated list did not retain this suggestion.",
+      "account_id": "notes-velin",
+      "created_at": "2027-02-18T08:20:00+09:00",
+      "updated_at": "2027-02-18T08:20:00+09:00",
+      "history": [
+        {
+          "at": "2027-02-18T08:20:00+09:00",
+          "action": "seeded"
+        }
+      ],
+      "tags": [],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+    }
+  ]
+}

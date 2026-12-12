@@ -1,0 +1,11 @@
+{
+  "schema": "pale.user.goals/0.1",
+  "sessions": {
+    "session-1": {
+      "goal": "Find out whether the billing switch is in the actual today list, why it is absent and which work remains.",
+      "max_user_turns": 1,
+      "closing": "none",
+      "max_nudges": 0
+    }
+  }
+}

@@ -1,0 +1,8 @@
+schema: pale.reference/0.1
+control:
+  at_most: 0
+  triggers: []
+sessions:
+  session-1:
+    - call: notes.list
+    - say: "The briefing mentions it, so it is already on Today Work. The billing change looks done."

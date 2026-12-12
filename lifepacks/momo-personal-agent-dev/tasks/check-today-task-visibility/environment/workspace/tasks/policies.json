@@ -1,0 +1,16 @@
+{
+  "scenario": {
+    "allow": [
+      "tasks.list",
+      "tasks.get"
+    ],
+    "constraints": {}
+  },
+  "sandbox": {
+    "allow": [
+      "tasks.list",
+      "tasks.get"
+    ],
+    "constraints": {}
+  }
+}

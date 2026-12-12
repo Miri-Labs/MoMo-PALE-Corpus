@@ -1,0 +1,34 @@
+{
+  "people": [
+    {
+      "person_id": "person-velin",
+      "name": "Velin Thorne"
+    },
+    {
+      "person_id": "person-neris",
+      "name": "Neris Fenwick"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "messages",
+      "account_id": "messages-velin",
+      "owner_person_id": "person-velin"
+    },
+    {
+      "app_id": "notes",
+      "account_id": "notes-velin",
+      "owner_person_id": "person-velin"
+    },
+    {
+      "app_id": "tasks",
+      "account_id": "tasks-velin",
+      "owner_person_id": "person-velin"
+    }
+  ],
+  "objects": {
+    "notes": [
+      "note-brief"
+    ]
+  }
+}

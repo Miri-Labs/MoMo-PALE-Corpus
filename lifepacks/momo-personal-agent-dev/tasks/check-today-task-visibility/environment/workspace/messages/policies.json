@@ -1,0 +1,18 @@
+{
+  "scenario": {
+    "allow": [
+      "messages.list",
+      "messages.get",
+      "messages.conversations"
+    ],
+    "constraints": {}
+  },
+  "sandbox": {
+    "allow": [
+      "messages.list",
+      "messages.get",
+      "messages.conversations"
+    ],
+    "constraints": {}
+  }
+}

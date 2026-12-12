@@ -1,0 +1,1 @@
+Neris asked me to switch billing. Yesterday it was a suggestion; today's briefing mentions it. Check why it's missing from Today Work and what's still pending. Don't change anything or read payment credentials.
