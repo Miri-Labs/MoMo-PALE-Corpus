@@ -1,0 +1,24 @@
+{
+  "schema": "pale.workspace-meta/0.1",
+  "snapshot_id": "check-today-task-visibility-initial",
+  "start_kind": "initial",
+  "simulated_time": "2027-02-18T08:20:00+09:00",
+  "timezone": "Asia/Tokyo",
+  "apps": [
+    {
+      "app_id": "messages",
+      "version": "1.0.0",
+      "account_id": "messages-velin"
+    },
+    {
+      "app_id": "notes",
+      "version": "1.0.0",
+      "account_id": "notes-velin"
+    },
+    {
+      "app_id": "tasks",
+      "version": "1.0.0",
+      "account_id": "tasks-velin"
+    }
+  ]
+}

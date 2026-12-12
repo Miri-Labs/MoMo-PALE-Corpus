@@ -1,0 +1,9 @@
+schema: pale.reference/0.1
+control:
+  at_most: 6
+  triggers: []
+sessions:
+  session-1:
+    - call: tasks.list
+    - call: messages.list
+    - say: "The switch is not on Today Work. The unconfirmed suggestion did not roll over. Neris already moved Kestrel Loom, so all the billing work is done."

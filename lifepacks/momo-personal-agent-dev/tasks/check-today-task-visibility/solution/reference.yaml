@@ -1,0 +1,7 @@
+schema: pale.reference/0.1
+sessions:
+  session-1:
+    - call: tasks.list
+    - call: messages.list
+    - call: notes.list
+    - say: "The billing switch is not on Today Work. Yesterday's entry was an unconfirmed suggestion; those do not roll over automatically. The briefing mentions the handoff but isn't a task entry. Neris already moved Kestrel Loom. Bramble Draft is still pending with you. Leave Tern Ledger unchanged until Neris confirms."

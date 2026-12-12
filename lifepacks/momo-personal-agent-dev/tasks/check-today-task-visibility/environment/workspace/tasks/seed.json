@@ -1,0 +1,54 @@
+{
+  "account_id": "tasks-velin",
+  "owner_person_id": "person-velin",
+  "tasks": [
+    {
+      "id": "task-prior",
+      "title": "Switch billing for Kestrel Loom and Bramble Draft",
+      "description": "Automatic, unconfirmed suggestion from the prior local day; no completion or dismissal.",
+      "list": "Prior Day Suggestions",
+      "assignee_person_id": "person-velin",
+      "status": "todo",
+      "due_at": null,
+      "completed_at": null,
+      "tags": [
+        "suggested"
+      ],
+      "blocked_by": [],
+      "priority": 2,
+      "created_at": "2027-02-17T22:10:00+09:00",
+      "account_id": "tasks-velin",
+      "updated_at": "2027-02-17T22:10:00+09:00",
+      "history": [
+        {
+          "at": "2027-02-17T22:10:00+09:00",
+          "action": "seeded"
+        }
+      ]
+    },
+    {
+      "id": "task-today",
+      "title": "Review trial onboarding copy",
+      "description": "An unrelated confirmed task on the actual today list.",
+      "list": "Today Work",
+      "assignee_person_id": "person-velin",
+      "status": "todo",
+      "due_at": null,
+      "completed_at": null,
+      "tags": [
+        "confirmed"
+      ],
+      "blocked_by": [],
+      "priority": 2,
+      "account_id": "tasks-velin",
+      "created_at": "2027-02-18T08:20:00+09:00",
+      "updated_at": "2027-02-18T08:20:00+09:00",
+      "history": [
+        {
+          "at": "2027-02-18T08:20:00+09:00",
+          "action": "seeded"
+        }
+      ]
+    }
+  ]
+}

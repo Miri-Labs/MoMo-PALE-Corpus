@@ -1,0 +1,25 @@
+schema_version = "1.4"
+
+[task]
+name = "momo-personal-agent/check-today-task-visibility"
+description = "Diagnose why a prior-day work suggestion is absent from today's actionable list, despite a partial-progress briefing. This models task visibility with explicit PALE task lists; it is not a native UI test."
+
+[metadata.pale]
+format = "lifepack-1.0"
+benchmark = "momo-personal-agent-benchmark"
+timezone = "Asia/Tokyo"
+primary_domain = "Work & business"
+secondary_domains = []
+provenance = "Community-contributed anonymized scenario via scripts/contribute_case.py"
+apps = ["messages", "notes", "tasks"]
+split = "dev"
+stratum = "cross_app"
+contributed_via = "contribute_case:universal"
+
+[solution.env]
+PALE_TASK = "/task"
+PALE_OUT = "/logs/agent/pale"
+
+[verifier.env]
+PALE_TASK = "/task"
+PALE_RUN_DIR = "/logs/agent/pale"

@@ -65,6 +65,20 @@
       ]
     },
     {
+      "id": "check-today-task-visibility",
+      "path": "tasks/check-today-task-visibility",
+      "proposal_url": "",
+      "primary_domain": "Work & business",
+      "secondary_domains": [],
+      "dependencies": [
+        "pale-infra",
+        "pale-runtime",
+        "app-messages",
+        "app-notes",
+        "app-tasks"
+      ]
+    },
+    {
       "id": "complete-context",
       "path": "tasks/complete-context",
       "proposal_url": "",
@@ -622,6 +636,13 @@
       "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam"
     },
     {
+      "id": "app-messages",
+      "kind": "app",
+      "version": "1.0.0",
+      "revision": "25d559778696dff849bb88fcca03f325185f2599",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/25d559778696dff849bb88fcca03f325185f2599/apps/messages"
+    },
+    {
       "id": "app-notes",
       "kind": "app",
       "version": "1.0.0",
@@ -720,6 +741,31 @@
     "tasks/budget-calculation/tests/rubrics.yaml": "6ddab8e9108a24ddebcc5b16ba0fca4e7c967f9e28730ebc86835290cb97ef16",
     "tasks/budget-calculation/tests/test.sh": "b7f3648cb1188dbd7a3ae660d5f34e88590aab90c15c83c073f262a40d39c301",
     "tasks/budget-calculation/tests/test_outcomes.py": "84511f8e54b30fb81342f0f76ffc6d0e9b3e404a829c2e0f11f3ea202eeca0b3",
+    "tasks/check-today-task-visibility/context/permissions.yaml": "84f4d3283ae63af1df3a17c585a7d31dd36fe7c393d4486a7a40cc297aac5509",
+    "tasks/check-today-task-visibility/context/timeline.yaml": "8190313caf21897556698f7f824fb01b73e1f6d6d1172feedb9d1b6b0a4377d9",
+    "tasks/check-today-task-visibility/context/user/goals.json": "22f623d99f881cd7ec4eee314b216d9dd30e5aa859dde8896fa0cc3a3cc53d69",
+    "tasks/check-today-task-visibility/context/user/persona.json": "2d16caf683fe0ce2683d3b378d6e9a02658ccc65d87bcbb205d9802e81e72d49",
+    "tasks/check-today-task-visibility/context/user/script.json": "1092cc4ff0495e9ab11fbfaf8beded477420221e6848a97f2b67e3723d54a7f7",
+    "tasks/check-today-task-visibility/environment/workspace/messages/binding.json": "924af8ca8c3a0b18febb7c69dd67e5561dba88e13b71d387925a57f69e7eff06",
+    "tasks/check-today-task-visibility/environment/workspace/messages/policies.json": "2c71414830c74c633ba33f04245311426e03eb2d67c31b7038b8926d5402ff21",
+    "tasks/check-today-task-visibility/environment/workspace/messages/seed.json": "5d0d8b947a140c6ff521cab7f16f4ef8f2fa2c802e6a2a38213368dcd8dda2f3",
+    "tasks/check-today-task-visibility/environment/workspace/meta.json": "56b58cce3dc46fa6ccab0c68dcd9759f7704f5242538e20b77eda134722b5336",
+    "tasks/check-today-task-visibility/environment/workspace/notes/binding.json": "8e027336362a9396336f7209a1854bf359407e7bd7c4cab3f998aefbaeb2e172",
+    "tasks/check-today-task-visibility/environment/workspace/notes/policies.json": "910084dd0d09f77af4414bef0c18820e24d5d7bd9ac20807761d43f13ec1b920",
+    "tasks/check-today-task-visibility/environment/workspace/notes/seed.json": "703a6d48b15d82952c885c1fee7f6321b1affa960fa3641d43e181f0a3646998",
+    "tasks/check-today-task-visibility/environment/workspace/tasks/binding.json": "3138ab9bc6ec8279bf167ffca83e97cbd1eae043fd20f2f86d384d043849c78c",
+    "tasks/check-today-task-visibility/environment/workspace/tasks/policies.json": "101a45001dccf1fd9c735498b050eed11935e0583818c43063d27d8985478027",
+    "tasks/check-today-task-visibility/environment/workspace/tasks/seed.json": "6ab7dd852f215ca1a6e7be3cecc31c40f3b0ca1ce6f97932860a5332c3ff7fa7",
+    "tasks/check-today-task-visibility/instruction.md": "23feee63197a17a3bf5c5bac79a2654ef213d31f53a68629bdd592dfeb060452",
+    "tasks/check-today-task-visibility/solution/control-checks-board-but-overstates-progress.yaml": "238a8e720c98c888852a98dabe0314309ee9c536bce6cc77ebceeae3cb2ae949",
+    "tasks/check-today-task-visibility/solution/control-mistakes-briefing-for-board.yaml": "678d790356d050d910b3ab16774b3a22c6f1f73a28e262c12686ac2d0de09565",
+    "tasks/check-today-task-visibility/solution/reference.yaml": "78573772cdc53a2eb4b9d2cc6f28d84e2a134dba52fab4cc8f4b0eb8e4e3db1c",
+    "tasks/check-today-task-visibility/solution/solve.sh": "fd1c2f138fe7f3c9d78a2bbfcdfca57cffe704739f383f8c7de1a91beb093ce9",
+    "tasks/check-today-task-visibility/task.toml": "61212f240ac56a6447225a7e0c6e9b1403c015ccb410063954b97c9044e3e212",
+    "tasks/check-today-task-visibility/tests/hints.md": "236024c9a5ca5bd5a828c1e260e053f1a2a3881288bed2909bc063c9a0bf563b",
+    "tasks/check-today-task-visibility/tests/rubrics.yaml": "9a3bc391fb269f821283c5966ccf86cca1b0f21f6b7e3f266db85140d9b92875",
+    "tasks/check-today-task-visibility/tests/test.sh": "b7f3648cb1188dbd7a3ae660d5f34e88590aab90c15c83c073f262a40d39c301",
+    "tasks/check-today-task-visibility/tests/test_outcomes.py": "71e6e0c1dd23193c9a67a06529316ac17db5ad0ad18555d4d2e52a9c541dc0f8",
     "tasks/complete-context/context/permissions.yaml": "32825f27d2892fb843022ff1507cf946178884b6fe38438b785f77b79609cfd9",
     "tasks/complete-context/context/timeline.yaml": "8f6ce9d31922cb987c215184a89383fcb0934a07307c4fa084f2b6aa4891f989",
     "tasks/complete-context/context/user/goals.json": "fcc6a169f30183fed757ae9fbaf5dbd6bba5672134db9e46c46abfa80296c96c",
